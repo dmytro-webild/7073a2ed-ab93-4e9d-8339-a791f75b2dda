@@ -32,7 +32,7 @@ const PROJECTS: ProjectCard[] = [
     category: "Industrial & Experiential",
     frameworkLens: "Experiential Engagement",
     description: "Built an interactive 3D and AI structural showcase allowing architects and contractors to test steel strength simulations in real time.",
-    videoSrc: "https://storage.googleapis.com/webild/users/user_3NdPxEtZ2hEMUp9VxodqhAtbwvo/uploaded-1797794165493-mz3kqngr.mp4",
+    imageSrc: "https://img.b2bpic.net/free-photo/low-angle-view-building-ceiling_1359-966.jpg",
     imageAlt: "Low angle view of building ceiling",
   },
   {
