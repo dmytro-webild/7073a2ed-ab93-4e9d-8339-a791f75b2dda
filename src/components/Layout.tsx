@@ -14,20 +14,24 @@ export default function Layout() {
               href: "#home"
             },
             {
-              name: "360° System",
-              href: "#services"
+              name: "The Funnel",
+              href: "#funnel"
             },
             {
               name: "Frameworks",
-              href: "#model"
+              href: "#seven-ps"
             },
             {
-              name: "Reviews",
-              href: "#testimonial"
+              name: "Work",
+              href: "#work"
+            },
+            {
+              name: "Brands",
+              href: "/brands"
             }
           ]}
           primaryButton={{
-            text: "Get in touch",
+            text: "Send brief",
             href: "#contact"
           }}
         />
@@ -48,37 +52,41 @@ export default function Layout() {
                   href: "#home"
                 },
                 {
-                  text: "360° Wheel",
-                  href: "#services"
+                  text: "The Funnel",
+                  href: "#funnel"
                 },
                 {
-                  text: "Framework Shelf",
-                  href: "#model"
+                  text: "Work Portfolio",
+                  href: "#work"
                 },
                 {
-                  text: "Get in Touch",
+                  text: "Brands Directory",
+                  href: "/brands"
+                },
+                {
+                  text: "Send a Brief",
                   href: "#contact"
                 }
               ]
             },
             {
-              title: "Capabilities",
+              title: "Frameworks",
               links: [
                 {
-                  text: "Brand Strategy",
-                  href: "#services"
+                  text: "Purple Cow",
+                  href: "#purple-cow"
                 },
                 {
-                  text: "Trade & Experiential",
-                  href: "#services"
+                  text: "The 7Ps Mix",
+                  href: "#seven-ps"
                 },
                 {
-                  text: "Funnel Execution",
-                  href: "#model"
+                  text: "AIDA + FOGG Model",
+                  href: "#aida-fogg"
                 },
                 {
-                  text: "Digital Systems",
-                  href: "#services"
+                  text: "Mere Exposure",
+                  href: "#mere-exposure"
                 }
               ]
             },
@@ -87,14 +95,10 @@ export default function Layout() {
               links: [
                 {
                   text: "LinkedIn",
-                  href: "#"
+                  href: "https://linkedin.com/in/akshay-jain"
                 },
                 {
-                  text: "Twitter",
-                  href: "#"
-                },
-                {
-                  text: "Email us",
+                  text: "Email: ",
                   href: "#contact"
                 }
               ]
