@@ -8,15 +8,15 @@ type FooterDriftProps = {
 };
 
 export default function FooterDrift({
-  brand = "Drift",
+  brand = "Akshay Jain",
   logoSrc,
-  note = "A particle layer that reads your visitors and answers in motion.",
+  note = "360° marketing strategy, creative direction, and system execution based in Indore, India.",
   columns = [
-    { title: "Engine", links: [{ text: "Overview", href: "#" }, { text: "Shapes", href: "#" }, { text: "Pointer field", href: "#" }, { text: "Performance", href: "#" }] },
-    { title: "Studio", links: [{ text: "Work", href: "#" }, { text: "Team", href: "#" }, { text: "Journal", href: "#" }] },
-    { title: "Connect", links: [{ text: "Instagram", href: "#" }, { text: "LinkedIn", href: "#" }, { text: "Dribbble", href: "#" }] },
+    { title: "Navigation", links: [{ text: "Overview", href: "#home" }, { text: "The Funnel", href: "#funnel" }, { text: "Work Portfolio", href: "#work" }] },
+    { title: "Frameworks", links: [{ text: "Purple Cow", href: "#purple-cow" }, { text: "The 7Ps Mix", href: "#seven-ps" }] },
+    { title: "Connect", links: [{ text: "LinkedIn", href: "https://www.linkedin.com/in/akshayjain360/" }, { text: "jain112akshay@gmail.com", href: "mailto:jain112akshay@gmail.com" }, { text: "+91-6232111243", href: "tel:+916232111243" }] },
   ],
-  copyright = "© 2026 Drift Studio",
+  copyright = "© 2026 Akshay Jain. All rights reserved.",
   className,
 }: FooterDriftProps) {
   return (
@@ -49,7 +49,12 @@ export default function FooterDrift({
             <ul className="grid gap-2.5 text-[length:var(--text-small)] text-muted-foreground">
               {col.links.map((link) => (
                 <li key={link.text}>
-                  <a href={link.href} className="transition-colors duration-300 hover:text-foreground">
+                  <a
+                    href={link.href}
+                    target={link.href.startsWith("http") ? "_blank" : undefined}
+                    rel={link.href.startsWith("http") ? "noopener noreferrer" : undefined}
+                    className="transition-colors duration-300 hover:text-foreground hover:underline"
+                  >
                     {link.text}
                   </a>
                 </li>

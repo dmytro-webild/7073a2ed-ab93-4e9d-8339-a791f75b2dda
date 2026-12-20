@@ -80,11 +80,19 @@ export default function BriefContact3D() {
               <div className="text-[length:var(--text-label)] font-mono text-[#F4A63A] uppercase tracking-[var(--label-tracking)] mb-1">
                 Direct Contact · Indore, India
               </div>
-              <div className="text-[length:var(--text-body)] font-sans font-medium text-foreground">
+              <div className="text-[length:var(--text-body)] font-sans font-medium text-foreground mb-2">
                 Akshay Jain · 360° Marketer
               </div>
-              <div className="text-[length:var(--text-small)] font-sans text-muted-foreground mt-1">
-                Strategy, creative and execution across the full funnel.
+              <div className="flex flex-col gap-1.5 text-[length:var(--text-small)] font-mono text-muted-foreground">
+                <a href="mailto:jain112akshay@gmail.com" className="hover:text-[#F4A63A] transition-colors flex items-center gap-2">
+                  <span>✉</span> jain112akshay@gmail.com
+                </a>
+                <a href="tel:+916232111243" className="hover:text-[#F4A63A] transition-colors flex items-center gap-2">
+                  <span>📞</span> +91-6232111243
+                </a>
+                <a href="https://www.linkedin.com/in/akshayjain360/" target="_blank" rel="noopener noreferrer" className="hover:text-[#F4A63A] transition-colors flex items-center gap-2">
+                  <span>in</span> LinkedIn Profile ↗
+                </a>
               </div>
             </div>
           </div>
