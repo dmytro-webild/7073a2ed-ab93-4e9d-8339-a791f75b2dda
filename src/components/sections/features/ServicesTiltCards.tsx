@@ -38,46 +38,47 @@ const ServicesTiltCards = ({
   return (
     <section aria-label={ariaLabel ?? title} className={cn("relative py-[var(--section-space)] text-foreground", className)}>
       <div className="mx-auto flex w-[var(--container)] flex-col gap-[clamp(1.5rem,3vw,3rem)]">
-        <div className="flex flex-col gap-4 border border-[#E5E2DD] bg-white/70 p-[1.375rem] backdrop-blur-[12px] shadow-sm lg:p-8">
+        <div className="flex flex-col gap-4 border border-border bg-[color-mix(in_srgb,var(--background)_85%,transparent)] p-[1.375rem] backdrop-blur-[14px] lg:p-8">
           {tag && (
             <BlurReveal as="p" className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-muted-foreground">
               {tag}
             </BlurReveal>
           )}
-          <BlurReveal as="h2" words={title} delay={0.05} className="max-w-[20ch] text-balance text-[length:var(--text-h1)] font-light text-[#0A0A0A]" />
+          <BlurReveal as="h2" words={title} delay={0.05} className="max-w-[20ch] text-balance text-[length:var(--text-h1)] font-light" />
           {description && (
             <BlurReveal as="p" delay={0.15} className="max-w-[22.5rem] text-balance text-[length:var(--text-body)] leading-[1.45] text-muted-foreground">
               {description}
             </BlurReveal>
           )}
         </div>
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-1 gap-1.5 md:grid-cols-2 lg:grid-cols-3">
           {items.map((item, index) => (
             <DepthTiltCard key={index} maxTilt={6} className="h-full">
-              <BlurReveal as="article" delay={(index % 4) * 0.1} className="kit-card border border-[#E5E2DD] bg-white/70 backdrop-blur-[12px] shadow-sm flex h-full flex-col gap-6 p-[1.375rem] lg:p-6 hover:border-[#7A1F2E]/50 transition-colors">
-                  <p aria-hidden="true" className="whitespace-nowrap font-mono text-[length:var(--text-label)] text-[#7A1F2E] font-semibold">{`[ ${pad(index + 1)} ]`}</p>
+              <BlurReveal as="article" delay={(index % 3) * 0.1} className="kit-card flex h-full flex-col gap-6 p-[1.375rem] lg:p-8">
+                  <p aria-hidden="true" className="whitespace-nowrap font-mono text-[length:var(--text-label)]">{`[ ${pad(index + 1)} ]`}</p>
                   {withImages && (
-                    <div className="relative isolate aspect-[4/3] w-full overflow-hidden bg-[#F7F5F2] border border-[#E5E2DD]">
+                    <div className="relative isolate aspect-[4/3] w-full overflow-hidden bg-[radial-gradient(120%_90%_at_70%_20%,color-mix(in_srgb,var(--accent)_70%,white),color-mix(in_srgb,var(--accent)_45%,var(--deep))_45%,var(--deep))]">
                       {item.imageSrc && (
                         <Media
                           src={item.imageSrc}
                           alt={item.imageAlt ?? ""}
                           loading="lazy"
                           decoding="async"
-                          className="absolute inset-0 size-full object-cover transition-transform duration-500 hover:scale-105"
+                          className="absolute inset-0 size-full scale-[1.06] object-cover mix-blend-multiply brightness-90 contrast-[1.4] grayscale"
                         />
                       )}
                     </div>
                   )}
-                  <div className="mt-auto flex flex-col gap-2">
-                    <h3 className="text-balance text-[length:var(--text-h3)] font-light text-[#0A0A0A] [overflow-wrap:anywhere]">{item.title}</h3>
+                  <div className="mt-auto flex flex-col gap-3">
+                    <h3 className="text-balance text-[length:var(--text-h3)] font-light [overflow-wrap:anywhere]">{item.title}</h3>
                     {item.description && (
                       <p className="text-balance text-[length:var(--text-body)] leading-[1.45] text-muted-foreground">{item.description}</p>
                     )}
                   </div>
                   {item.href && (
-                    <a href={item.href} className="btn-link self-start border-t border-[#E5E2DD] pt-3 text-[length:var(--text-small)] text-[#7A1F2E]">
-                      {item.linkText ?? linkText}</a>
+                    <a href={item.href} className="btn-link self-start border-t border-border pt-4 text-[length:var(--text-small)]">
+                      {item.linkText ?? linkText}
+                    </a>
                   )}
               </BlurReveal>
             </DepthTiltCard>

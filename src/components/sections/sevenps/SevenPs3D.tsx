@@ -45,15 +45,17 @@ function PillarsScene({ activePillar }: { activePillar: number }) {
             <mesh>
               <cylinderGeometry args={[0.25, 0.3, h, 24]} />
               <meshStandardMaterial
-                color={isActive ? "#7A1F2E" : "#1C1B1A"}
-                metalness={0.0}
-                roughness={0.6}
+                color={isActive ? "#F4A63A" : "#7A1F2E"}
+                metalness={0.4}
+                roughness={0.2}
+                emissive={isActive ? "#F4A63A" : "#3A1017"}
+                emissiveIntensity={isActive ? 0.7 : 0.2}
               />
             </mesh>
-            {/* Pillar Cap */}
+            {/* Glowing Cap */}
             <mesh position={[0, h / 2 + 0.05, 0]}>
               <cylinderGeometry args={[0.28, 0.28, 0.1, 24]} />
-              <meshStandardMaterial color={isActive ? "#7A1F2E" : "#0A0A0A"} roughness={0.5} />
+              <meshBasicMaterial color={isActive ? "#FFFFFF" : "#F4A63A"} />
             </mesh>
           </group>
         );
@@ -69,41 +71,41 @@ export default function SevenPs3D() {
     <section className="relative py-[var(--section-space)] text-foreground">
       <div className="mx-auto flex w-[var(--container)] flex-col gap-[clamp(1.5rem,3vw,3rem)]">
         {/* Site Header Pattern */}
-        <div className="flex flex-col gap-4 border border-[#E5E2DD] bg-white/70 p-[1.375rem] backdrop-blur-[12px] shadow-sm lg:p-8">
+        <div className="flex flex-col gap-4 border border-border bg-[color-mix(in_srgb,var(--background)_85%,transparent)] p-[1.375rem] backdrop-blur-[14px] lg:p-8">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <BlurReveal as="p" className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-muted-foreground">
               06 · Marketing Mix Framework
             </BlurReveal>
-            <span className="bg-[#7A1F2E] border border-[#7A1F2E] px-3 py-1 font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-white">
+            <span className="bg-[#7A1F2E]/40 border border-[#7A1F2E] px-3 py-1 font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-[#F4A63A]">
               Framework lens: The 7Ps Marketing Mix (Cavora Case)
             </span>
           </div>
-          <BlurReveal as="h2" words="Seven levers, one system." delay={0.05} className="max-w-[20ch] text-balance text-[length:var(--text-h1)] font-light text-[#0A0A0A]" />
+          <BlurReveal as="h2" words="Seven levers, one system." delay={0.05} className="max-w-[20ch] text-balance text-[length:var(--text-h1)] font-light" />
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
           {/* 3D Pillar Stage */}
-          <div className="lg:col-span-6 h-[420px] md:h-[500px] border border-[#E5E2DD] bg-white/70 p-6 backdrop-blur-[12px] shadow-sm relative overflow-hidden flex flex-col justify-between">
+          <div className="lg:col-span-6 h-[420px] md:h-[500px] border border-border bg-[color-mix(in_srgb,var(--background)_85%,transparent)] p-6 backdrop-blur-[14px] relative overflow-hidden flex flex-col justify-between">
             <div className="absolute inset-0 pointer-events-none">
               <Canvas camera={{ position: [0, 2.5, 6], fov: 45 }}>
-                <ambientLight intensity={0.9} />
-                <directionalLight position={[5, 8, 5]} intensity={1.2} color="#FFFFFF" />
-                <directionalLight position={[-5, 5, -5]} intensity={0.8} color="#0A0A0A" />
+                <ambientLight intensity={0.7} />
+                <pointLight position={[5, 8, 5]} intensity={1.5} color="#F4A63A" />
+                <directionalLight position={[-5, -2, -5]} intensity={0.8} color="#7A1F2E" />
                 <PillarsScene activePillar={activePillar} />
               </Canvas>
             </div>
 
             <div className="relative z-10 flex justify-between items-center">
-              <span className="text-[length:var(--text-label)] font-mono text-white bg-[#7A1F2E] px-3 py-1 border border-[#7A1F2E] uppercase tracking-[var(--label-tracking)]">
+              <span className="text-[length:var(--text-label)] font-mono text-[#F4A63A] bg-[#7A1F2E]/40 px-3 py-1 border border-[#7A1F2E] uppercase tracking-[var(--label-tracking)]">
                 Pillar {activePillar + 1} of 7 · {PILLARS[activePillar].p}
               </span>
             </div>
 
-            <div className="relative z-10 bg-white/90 p-4 border border-[#E5E2DD] backdrop-blur-md shadow-sm">
-              <div className="text-[length:var(--text-label)] font-mono uppercase tracking-[var(--label-tracking)] text-[#7A1F2E] mb-1">
+            <div className="relative z-10 bg-[color-mix(in_srgb,var(--background)_90%,transparent)] p-4 border border-border backdrop-blur-md">
+              <div className="text-[length:var(--text-label)] font-mono uppercase tracking-[var(--label-tracking)] text-[#F4A63A] mb-1">
                 Cavora Brand Story Line:
               </div>
-              <div className="text-[length:var(--text-h3)] font-light text-[#0A0A0A] mb-1">
+              <div className="text-[length:var(--text-h3)] font-light text-foreground mb-1">
                 "{PILLARS[activePillar].cavoraLine}"
               </div>
               <p className="text-[length:var(--text-small)] font-sans text-muted-foreground">
@@ -122,20 +124,20 @@ export default function SevenPs3D() {
                   onClick={() => setActivePillar(idx)}
                   className={`cursor-pointer transition-all duration-300 p-3.5 border flex items-center justify-between ${
                     isActive
-                      ? "bg-white border-[#7A1F2E] shadow-sm translate-x-1"
-                      : "bg-white/70 border-[#E5E2DD] hover:border-[#7A1F2E]/50"
+                      ? "bg-[color-mix(in_srgb,var(--background)_95%,transparent)] border-[#F4A63A] shadow-md shadow-[#F4A63A]/10 translate-x-1"
+                      : "bg-[color-mix(in_srgb,var(--background)_85%,transparent)] border-border hover:border-border/80"
                   }`}
                 >
                   <div className="flex items-center gap-3">
                     <span
                       className={`w-7 h-7 flex items-center justify-center font-mono text-[length:var(--text-label)] font-bold ${
-                        isActive ? "bg-[#7A1F2E] text-white" : "bg-[#F7F5F2] text-muted-foreground border border-[#E5E2DD]"
+                        isActive ? "bg-[#F4A63A] text-background" : "bg-muted text-muted-foreground"
                       }`}
                     >
                       P{idx + 1}
                     </span>
                     <div>
-                      <div className={`text-[length:var(--text-body)] font-medium font-sans ${isActive ? "text-[#7A1F2E]" : "text-[#0A0A0A]"}`}>
+                      <div className={`text-[length:var(--text-body)] font-medium font-sans ${isActive ? "text-[#F4A63A]" : "text-foreground"}`}>
                         {p.p}
                       </div>
                       <div className="text-[length:var(--text-small)] font-sans text-muted-foreground line-clamp-1">
@@ -143,7 +145,7 @@ export default function SevenPs3D() {
                       </div>
                     </div>
                   </div>
-                  <span className={`text-[length:var(--text-label)] font-mono px-2 py-1 uppercase tracking-[var(--label-tracking)] ${isActive ? "bg-[#7A1F2E] text-white" : "text-muted-foreground"}`}>
+                  <span className={`text-[length:var(--text-label)] font-mono px-2 py-1 uppercase tracking-[var(--label-tracking)] ${isActive ? "bg-[#7A1F2E] text-[#F4A63A]" : "text-muted-foreground"}`}>
                     {isActive ? "Active" : "Select"}
                   </span>
                 </div>

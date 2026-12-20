@@ -43,31 +43,31 @@ const AboutParticleShape = ({
   }, []);
 
   return (
-    <section data-drift="model" aria-label={ariaLabel ?? title} className={cn("relative h-svh min-h-[47.5rem] overflow-x-clip text-foreground", className)}>
+    <section data-drift="model" aria-label={ariaLabel ?? title} className={cn("relative h-svh min-h-[47.5rem] overflow-x-clip", className)}>
       <div className="relative h-full">
         <div className="relative mx-auto flex h-full w-[var(--container)] flex-col justify-between pt-[clamp(6rem,14svh,9rem)] pb-[clamp(1.875rem,4svh,2.5rem)] lg:pt-[50svh]">
           <div className="flex items-start justify-between gap-[var(--gap)]">
             {description && (
-              <div className="border border-[#E5E2DD] bg-white/70 p-[1.375rem] backdrop-blur-[12px] shadow-sm lg:p-8">
-                <BlurReveal as="p" className="max-w-[18.75rem] text-balance text-[length:var(--text-label)] uppercase leading-[1.35] tracking-[0.02em] text-[#0A0A0A] lg:max-w-[22.5rem]">
+              <div className="border border-border bg-[color-mix(in_srgb,var(--background)_85%,transparent)] p-[1.375rem] backdrop-blur-[14px] lg:p-8">
+                <BlurReveal as="p" className="max-w-[18.75rem] text-balance text-[length:var(--text-label)] uppercase leading-[1.35] tracking-[0.02em] lg:max-w-[22.5rem]">
                   {description}
                 </BlurReveal>
               </div>
             )}
             {note && (
-              <div className="hidden border border-[#E5E2DD] bg-white/70 p-[1.375rem] backdrop-blur-[12px] shadow-sm lg:block lg:p-8">
-                <BlurReveal as="p" delay={0.1} className="max-w-[14.375rem] text-balance text-right text-[length:var(--text-label)] uppercase leading-[1.35] tracking-[0.02em] text-muted-foreground">
+              <div className="hidden border border-border bg-[color-mix(in_srgb,var(--background)_85%,transparent)] p-[1.375rem] backdrop-blur-[14px] lg:block lg:p-8">
+                <BlurReveal as="p" delay={0.1} className="max-w-[14.375rem] text-balance text-right text-[length:var(--text-label)] uppercase leading-[1.35] tracking-[0.02em]">
                   {note}
                 </BlurReveal>
               </div>
             )}
           </div>
           {hint && (
-            <p ref={hintRef} className="absolute left-1/2 top-[26svh] -translate-x-1/2 whitespace-nowrap border border-[#E5E2DD] bg-white/80 px-3.5 py-2 backdrop-blur-[12px] shadow-sm text-[length:var(--text-label)] uppercase tracking-[0.2em] text-muted-foreground transition-opacity duration-[var(--dur-base)] font-mono">
+            <p ref={hintRef} className="absolute left-1/2 top-[26svh] -translate-x-1/2 whitespace-nowrap border border-border bg-[color-mix(in_srgb,var(--background)_85%,transparent)] px-3.5 py-2 backdrop-blur-[14px] text-[length:var(--text-label)] uppercase tracking-[0.2em] text-muted-foreground transition-opacity duration-[var(--dur-base)]">
               {touch ? touchHint : hint}
             </p>
           )}
-          <div className="flex flex-col-reverse gap-[clamp(1.5rem,3vw,3rem)] border border-[#E5E2DD] bg-white/70 p-[1.375rem] backdrop-blur-[12px] shadow-sm lg:flex-row lg:items-end lg:justify-between lg:p-8">
+          <div className="flex flex-col-reverse gap-[clamp(1.5rem,3vw,3rem)] border border-border bg-[color-mix(in_srgb,var(--background)_85%,transparent)] p-[1.375rem] backdrop-blur-[14px] lg:flex-row lg:items-end lg:justify-between lg:p-8">
             {primaryButton && (
               <BlurReveal delay={0.1} className="flex gap-1.5">
                 <a href={primaryButton.href} className="btn-primary flex-1 lg:flex-none">
@@ -80,7 +80,7 @@ const AboutParticleShape = ({
                 </a>
               </BlurReveal>
             )}
-            <BlurReveal as="h2" delay={0.2} className="max-w-[12ch] text-balance text-[length:var(--text-h1)] font-light text-[#0A0A0A] lg:text-right">
+            <BlurReveal as="h2" delay={0.2} className="max-w-[12ch] text-balance text-[length:var(--text-h1)] lg:text-right">
               {title}
             </BlurReveal>
           </div>

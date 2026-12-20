@@ -104,11 +104,11 @@ export default function WorkStallCards3D() {
     <section className="relative py-[var(--section-space)] text-foreground">
       <div className="mx-auto flex w-[var(--container)] flex-col gap-[clamp(1.5rem,3vw,3rem)]">
         {/* Site Header Pattern */}
-        <div className="flex flex-col gap-4 border border-[#E5E2DD] bg-white/70 p-[1.375rem] backdrop-blur-[12px] shadow-sm lg:p-8">
+        <div className="flex flex-col gap-4 border border-border bg-[color-mix(in_srgb,var(--background)_85%,transparent)] p-[1.375rem] backdrop-blur-[14px] lg:p-8">
           <BlurReveal as="p" className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-muted-foreground">
             09 · Case Studies & Portfolio
           </BlurReveal>
-          <BlurReveal as="h2" words="Where the ideas became real." delay={0.05} className="max-w-[20ch] text-balance text-[length:var(--text-h1)] font-light text-[#0A0A0A]" />
+          <BlurReveal as="h2" words="Where the ideas became real." delay={0.05} className="max-w-[20ch] text-balance text-[length:var(--text-h1)] font-light" />
           <BlurReveal as="p" delay={0.15} className="max-w-[24rem] text-balance text-[length:var(--text-body)] leading-[1.45] text-muted-foreground">
             Every project is grounded in a specific strategic framework to deliver measurable business impact.
           </BlurReveal>
@@ -117,33 +117,33 @@ export default function WorkStallCards3D() {
         {/* Interactive 3D Card Stack Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
           {/* Main Focused Card Display */}
-          <div className="lg:col-span-7 border border-[#E5E2DD] bg-white/70 p-6 backdrop-blur-[12px] shadow-sm flex flex-col justify-between relative overflow-hidden group">
-            <div className="relative h-64 md:h-80 w-full overflow-hidden mb-6 border border-[#E5E2DD] bg-white">
+          <div className="lg:col-span-7 border border-border bg-[color-mix(in_srgb,var(--background)_85%,transparent)] p-6 backdrop-blur-[14px] flex flex-col justify-between relative overflow-hidden group">
+            <div className="relative h-64 md:h-80 w-full overflow-hidden mb-6 border border-border bg-background">
               <Media
                 src={PROJECTS[selectedIdx].imageSrc}
                 alt={PROJECTS[selectedIdx].imageAlt}
                 className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-white/80 via-transparent to-transparent opacity-80" />
+              <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent opacity-80" />
               <div className="absolute top-4 left-4 flex gap-2">
-                <span className="text-[length:var(--text-label)] font-mono px-3 py-1 bg-[#7A1F2E] text-white border border-[#7A1F2E] uppercase tracking-[var(--label-tracking)]">
+                <span className="text-[length:var(--text-label)] font-mono px-3 py-1 bg-[#7A1F2E] text-[#F4A63A] border border-[#7A1F2E] uppercase tracking-[var(--label-tracking)]">
                   {PROJECTS[selectedIdx].category}
                 </span>
                 {PROJECTS[selectedIdx].status && (
-                  <span className="text-[length:var(--text-label)] font-mono px-3 py-1 bg-[#F7F5F2] text-muted-foreground border border-[#E5E2DD] uppercase tracking-[var(--label-tracking)]">
+                  <span className="text-[length:var(--text-label)] font-mono px-3 py-1 bg-muted text-muted-foreground border border-border uppercase tracking-[var(--label-tracking)]">
                     {PROJECTS[selectedIdx].status}
                   </span>
                 )}
               </div>
               <div className="absolute bottom-4 left-4 right-4 flex justify-between items-end">
-                <span className="text-[length:var(--text-label)] font-mono text-[#7A1F2E] bg-white/95 px-3 py-1 border border-[#E5E2DD] backdrop-blur-md shadow-sm uppercase tracking-[var(--label-tracking)] font-semibold">
+                <span className="text-[length:var(--text-label)] font-mono text-[#F4A63A] bg-[color-mix(in_srgb,var(--background)_90%,transparent)] px-3 py-1 border border-border backdrop-blur-md uppercase tracking-[var(--label-tracking)]">
                   {PROJECTS[selectedIdx].dateOrScope}
                 </span>
               </div>
             </div>
 
             <div>
-              <h3 className="text-[length:var(--text-h2)] font-light text-[#0A0A0A] mb-3">
+              <h3 className="text-[length:var(--text-h2)] font-light text-foreground mb-3">
                 {PROJECTS[selectedIdx].title}
               </h3>
               <p className="text-[length:var(--text-body)] text-muted-foreground leading-[1.45] mb-6">
@@ -151,16 +151,16 @@ export default function WorkStallCards3D() {
               </p>
 
               {/* Explicit Framework Lens Line */}
-              <div className="p-4 bg-white border border-[#E5E2DD] shadow-sm flex items-center justify-between">
+              <div className="p-4 bg-background border border-[#F4A63A]/40 flex items-center justify-between">
                 <div>
-                  <span className="text-[length:var(--text-label)] font-mono text-[#7A1F2E] uppercase tracking-[var(--label-tracking)] block mb-0.5 font-semibold">
+                  <span className="text-[length:var(--text-label)] font-mono text-[#F4A63A] uppercase tracking-[var(--label-tracking)] block mb-0.5">
                     Strategic Lens Applied
                   </span>
-                  <span className="text-[length:var(--text-body)] font-sans font-medium text-[#0A0A0A]">
+                  <span className="text-[length:var(--text-body)] font-sans font-medium text-foreground">
                     Framework lens: {PROJECTS[selectedIdx].frameworkLens}
                   </span>
                 </div>
-                <span className="w-2.5 h-2.5 bg-[#7A1F2E]" />
+                <span className="w-2.5 h-2.5 bg-[#F4A63A]" />
               </div>
             </div>
           </div>
@@ -175,19 +175,19 @@ export default function WorkStallCards3D() {
                   onClick={() => setSelectedIdx(idx)}
                   className={`cursor-pointer p-4 border transition-all duration-300 ${
                     isActive
-                      ? "bg-white border-[#7A1F2E] shadow-sm scale-[1.01]"
-                      : "bg-white/70 border-[#E5E2DD] hover:border-[#7A1F2E]/50"
+                      ? "bg-[color-mix(in_srgb,var(--background)_95%,transparent)] border-[#F4A63A] shadow-md shadow-[#F4A63A]/10 scale-[1.01]"
+                      : "bg-[color-mix(in_srgb,var(--background)_85%,transparent)] border-border hover:border-border/80"
                   }`}
                 >
                   <div className="flex items-center justify-between mb-1">
-                    <span className="text-[length:var(--text-label)] font-mono text-[#7A1F2E] uppercase tracking-[var(--label-tracking)]">
+                    <span className="text-[length:var(--text-label)] font-mono text-[#F4A63A] uppercase tracking-[var(--label-tracking)]">
                       0{idx + 1} · {proj.category}
                     </span>
-                    <span className="text-[length:var(--text-label)] font-mono text-muted-foreground px-2 py-0.5 bg-[#F7F5F2] border border-[#E5E2DD]">
+                    <span className="text-[length:var(--text-label)] font-mono text-muted-foreground px-2 py-0.5 bg-muted border border-border">
                       {proj.dateOrScope}
                     </span>
                   </div>
-                  <h4 className="text-[length:var(--text-body)] font-medium font-sans text-[#0A0A0A] mb-1">
+                  <h4 className="text-[length:var(--text-body)] font-medium font-sans text-foreground mb-1">
                     {proj.title}
                   </h4>
                   <div className="text-[length:var(--text-small)] font-mono text-muted-foreground line-clamp-1">

@@ -104,12 +104,12 @@ export default function IntroSplash({ onComplete }: IntroSplashProps) {
         initial={{ opacity: 1 }}
         animate={{ opacity: 0 }}
         transition={{ duration: 0.5, ease: "easeInOut" }}
-        className="fixed inset-0 z-[250] flex items-center justify-center bg-white text-[#0A0A0A]"
+        className="fixed inset-0 z-[250] flex items-center justify-center bg-[#0A0A0A] text-[#F7EDE0]"
       >
         <div className="font-['Space_Grotesk',sans-serif] text-center px-4">
-          <h1 className="text-4xl font-bold tracking-tight text-[#0A0A0A]">{LINE_1}</h1>
-          <div className="h-[2px] w-32 my-3 mx-auto bg-[#7A1F2E]" />
-          <p className="text-sm font-medium uppercase tracking-widest text-[#7A1F2E]">{LINE_2}</p>
+          <h1 className="text-4xl font-bold tracking-tight text-[#F7EDE0]">{LINE_1}</h1>
+          <div className="h-[2px] w-32 my-3 mx-auto bg-[#F4A63A]" />
+          <p className="text-sm font-medium uppercase tracking-widest text-[#F4A63A]">{LINE_2}</p>
         </div>
       </motion.div>
     );
@@ -120,10 +120,10 @@ export default function IntroSplash({ onComplete }: IntroSplashProps) {
   const renderContent = () => (
     <div className="font-['Space_Grotesk',sans-serif] relative flex flex-col items-center justify-center text-center px-4 z-10 select-none">
       {/* Soft maroon glow centered behind text */}
-      <div aria-hidden="true" className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[320px] h-[320px] sm:w-[520px] sm:h-[520px] rounded-full bg-[#7A1F2E]/15 blur-[100px] sm:blur-[140px] pointer-events-none -z-10" />
+      <div aria-hidden="true" className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[320px] h-[320px] sm:w-[520px] sm:h-[520px] rounded-full bg-[#7A1F2E]/40 blur-[100px] sm:blur-[140px] pointer-events-none -z-10" />
 
       {/* Line 1: Akshay Jain (staggered letters 0.0s - 0.8s) */}
-      <h1 className="flex items-center justify-center text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight text-[#0A0A0A]">
+      <h1 className="flex items-center justify-center text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight text-[#F7EDE0]">
         {line1Chars.map((char, index) => (
           <motion.span
             key={`${char}-${index}`}
@@ -141,12 +141,12 @@ export default function IntroSplash({ onComplete }: IntroSplashProps) {
         ))}
       </h1>
 
-      {/* Thin maroon line (draws 0.8s - 1.3s) */}
+      {/* Thin saffron line (draws 0.8s - 1.3s) */}
       <motion.div
         initial={{ scaleX: 0 }}
         animate={{ scaleX: 1 }}
         transition={{ duration: 0.5, delay: 0.8, ease: "easeInOut" }}
-        className="h-[2px] w-full max-w-[16rem] sm:max-w-[22rem] md:max-w-[28rem] my-3 sm:my-4 bg-[#7A1F2E] origin-left rounded-full"
+        className="h-[2px] w-full max-w-[16rem] sm:max-w-[22rem] md:max-w-[28rem] my-3 sm:my-4 bg-[#F4A63A] origin-left rounded-full"
       />
 
       {/* Line 2: Brand Strategist and Marketer (fades in 1.0s - 1.5s) */}
@@ -154,7 +154,7 @@ export default function IntroSplash({ onComplete }: IntroSplashProps) {
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5, delay: 1.0, ease: [0.22, 1, 0.36, 1] }}
-        className="text-xs sm:text-sm md:text-base lg:text-lg font-medium tracking-[0.18em] text-[#7A1F2E] uppercase"
+        className="text-xs sm:text-sm md:text-base lg:text-lg font-medium tracking-[0.18em] text-[#F4A63A] uppercase"
       >
         {LINE_2}
       </motion.p>
@@ -168,7 +168,7 @@ export default function IntroSplash({ onComplete }: IntroSplashProps) {
         initial={{ x: "0%" }}
         animate={{ x: isSplitting ? "-100%" : "0%" }}
         transition={{ duration: 0.7, ease: [0.76, 0, 0.24, 1] }}
-        className="fixed top-0 bottom-0 left-0 w-[50vw] bg-white overflow-hidden z-[250] pointer-events-none"
+        className="fixed top-0 bottom-0 left-0 w-[50vw] bg-[#0A0A0A] overflow-hidden z-[250] pointer-events-none"
       >
         {/* Inner viewport container to keep left half of splash aligned */}
         <div className="absolute top-0 bottom-0 left-0 w-[100vw] flex items-center justify-center">
@@ -181,7 +181,7 @@ export default function IntroSplash({ onComplete }: IntroSplashProps) {
         initial={{ x: "0%" }}
         animate={{ x: isSplitting ? "100%" : "0%" }}
         transition={{ duration: 0.7, ease: [0.76, 0, 0.24, 1] }}
-        className="fixed top-0 bottom-0 right-0 w-[50vw] bg-white overflow-hidden z-[250] pointer-events-none"
+        className="fixed top-0 bottom-0 right-0 w-[50vw] bg-[#0A0A0A] overflow-hidden z-[250] pointer-events-none"
       >
         {/* Inner viewport container to keep right half of splash aligned */}
         <div className="absolute top-0 bottom-0 right-0 w-[100vw] flex items-center justify-center">
@@ -194,7 +194,7 @@ export default function IntroSplash({ onComplete }: IntroSplashProps) {
         <button
           type="button"
           onClick={closeImmediately}
-          className="fixed bottom-5 right-5 z-[260] flex items-center justify-center px-4 py-2.5 rounded-full border border-[#7A1F2E]/40 bg-white/90 text-[#0A0A0A] hover:text-[#7A1F2E] hover:border-[#7A1F2E] text-xs sm:text-sm font-mono uppercase tracking-wider transition-all duration-200 cursor-pointer shadow-lg active:scale-95 pointer-events-auto"
+          className="fixed bottom-5 right-5 z-[260] flex items-center justify-center px-4 py-2.5 rounded-full border border-[#F4A63A]/40 bg-[#0A0A0A]/80 text-[#F7EDE0] hover:text-[#F4A63A] hover:border-[#F4A63A] text-xs sm:text-sm font-mono uppercase tracking-wider transition-all duration-200 cursor-pointer shadow-lg active:scale-95 pointer-events-auto"
           aria-label="Skip intro splash"
         >
           Skip

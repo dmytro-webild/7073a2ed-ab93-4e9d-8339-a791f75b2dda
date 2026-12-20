@@ -158,7 +158,7 @@ export default function ParticleDriftStage({ variant = "drift", set: custom, cla
       fragmentShader: FRAGMENT,
       transparent: true,
       depthWrite: false,
-      blending: THREE.NormalBlending,
+      blending: THREE.AdditiveBlending,
     });
     const u = mat.uniforms;
     const points = new THREE.Points(geo, mat);
@@ -168,7 +168,7 @@ export default function ParticleDriftStage({ variant = "drift", set: custom, cla
       "position",
       new THREE.BufferAttribute(Float32Array.from({ length: 90 * 3 }, (_, i) => (i % 3 === 2 ? -6 - Math.random() * 8 : (Math.random() - 0.5) * 26)), 3),
     );
-    const moteMat = new THREE.PointsMaterial({ size: 0.09, transparent: true, opacity: 0.45, depthWrite: false, blending: THREE.NormalBlending });
+    const moteMat = new THREE.PointsMaterial({ size: 0.09, transparent: true, opacity: 0.45, depthWrite: false, blending: THREE.AdditiveBlending });
     const motes = new THREE.Points(moteGeo, moteMat);
     scene.add(motes);
 

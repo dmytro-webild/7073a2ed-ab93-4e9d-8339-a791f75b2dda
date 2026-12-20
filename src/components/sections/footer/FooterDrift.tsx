@@ -21,25 +21,31 @@ export default function FooterDrift({
 }: FooterDriftProps) {
   return (
     <footer aria-label="Footer" className={`relative pb-[var(--gutter)] ${className ?? ""}`}>
-      <div className="mx-auto grid w-[var(--container)] grid-cols-2 gap-8 border border-[#E5E2DD] bg-white/70 p-[1.375rem] backdrop-blur-[12px] shadow-sm lg:grid-cols-[1.6fr_1fr_1fr_1fr] lg:p-8">
+      <div className="mx-auto grid w-[var(--container)] grid-cols-2 gap-8 border border-border bg-[color-mix(in_srgb,var(--background)_85%,transparent)] p-[1.375rem] backdrop-blur-[14px] lg:grid-cols-[1.6fr_1fr_1fr_1fr] lg:p-8">
         <div className="col-span-2 grid content-start gap-[1.125rem] lg:col-span-1">
           <a href="#home" className="flex items-center gap-2.5 text-[length:var(--text-body)]">
             {logoSrc ? (
               <img src={logoSrc} alt={brand} loading="lazy" decoding="async" className="h-[2rem] w-auto max-w-[14rem] object-contain" />
             ) : (
-              <div className="flex items-center gap-2">
-                <span className="flex size-[26px] items-center justify-center rounded bg-[#7A1F2E] font-mono text-xs font-bold text-white shadow-sm">
-                  AJ
-                </span>
-                <p className="font-bold text-[#0A0A0A] text-lg">{brand}</p>
-              </div>
+              <>
+                <svg viewBox="0 0 18 18" aria-hidden="true" className="size-[18px]">
+                  <g fill="currentColor">
+                    <circle cx="9" cy="2.2" r="1.3" />
+                    <circle cx="15.8" cy="9" r="1.3" />
+                    <circle cx="9" cy="15.8" r="1.3" />
+                    <circle cx="2.2" cy="9" r="1.3" />
+                    <circle cx="9" cy="9" r="1.6" />
+                  </g>
+                </svg>
+                <p>{brand}</p>
+              </>
             )}
           </a>
-          {note && <p className="max-w-[18.75rem] text-balance text-[length:var(--text-label)] uppercase leading-[1.35] tracking-[0.02em] text-muted-foreground">{note}</p>}
+          {note && <p className="max-w-[18.75rem] text-balance text-[length:var(--text-label)] uppercase leading-[1.35] tracking-[0.02em]">{note}</p>}
         </div>
         {columns.map((col) => (
           <div key={col.title}>
-            <h3 className="mb-[1.125rem] font-sans text-[length:var(--text-label)] font-semibold uppercase leading-[1.35] tracking-[0.04em] text-[#0A0A0A]">{col.title}</h3>
+            <h3 className="mb-[1.125rem] font-sans text-[length:var(--text-label)] font-normal uppercase leading-[1.35] tracking-[0.04em]">{col.title}</h3>
             <ul className="grid gap-2.5 text-[length:var(--text-small)] text-muted-foreground">
               {col.links.map((link) => (
                 <li key={link.text}>
@@ -47,7 +53,7 @@ export default function FooterDrift({
                     href={link.href}
                     target={link.href.startsWith("http") ? "_blank" : undefined}
                     rel={link.href.startsWith("http") ? "noopener noreferrer" : undefined}
-                    className="transition-colors duration-300 hover:text-[#7A1F2E] hover:underline"
+                    className="transition-colors duration-300 hover:text-foreground hover:underline"
                   >
                     {link.text}
                   </a>
@@ -56,7 +62,7 @@ export default function FooterDrift({
             </ul>
           </div>
         ))}
-        {copyright && <p className="col-span-2 border-t border-[#E5E2DD] pt-6 font-mono text-[length:var(--text-label)] text-muted-foreground lg:col-span-4">{copyright}</p>}
+        {copyright && <p className="col-span-2 border-t border-border pt-6 font-mono text-[length:var(--text-label)] text-muted-foreground lg:col-span-4">{copyright}</p>}
       </div>
     </footer>
   );
