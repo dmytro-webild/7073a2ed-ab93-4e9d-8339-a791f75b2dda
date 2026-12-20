@@ -1,3 +1,4 @@
+import { useState } from "react";
 import HeroDrift from "@/components/sections/hero/HeroDrift";
 import ServicesTiltCards from "@/components/sections/features/ServicesTiltCards";
 import StatementStarPassage from "@/components/sections/statement/StatementStarPassage";
@@ -10,18 +11,23 @@ import WorkStallCards3D from "@/components/sections/work/WorkStallCards3D";
 import ProofGlobe3D from "@/components/sections/proof/ProofGlobe3D";
 import BriefContact3D from "@/components/sections/contact/BriefContact3D";
 import ParticleDriftStage from "@/components/kit/ParticleDriftStage";
-import LoaderParticleCount from "@/components/loaders/LoaderParticleCount";
+import IntroSplash from "@/components/loaders/IntroSplash";
 
 export default function HomePage() {
+  const [hasSeenSplash, setHasSeenSplash] = useState(() => {
+    if (typeof window === "undefined") return true;
+    try {
+      return !!sessionStorage.getItem("akshay_intro_splash_seen");
+    } catch {
+      return false;
+    }
+  });
+
   return (
     <>
       <ParticleDriftStage variant="drift" />
 
-      <LoaderParticleCount
-        brand="Akshay Jain"
-        label="Initializing 360° marketing system"
-        introDelay={1.4}
-      />
+      <IntroSplash onComplete={() => setHasSeenSplash(true)} />
 
       {/* 1. HERO */}
       <div id="home" data-webild-section="HeroDrift" data-webild-section-id="HeroDrift-1" data-section="home">
@@ -37,7 +43,7 @@ export default function HomePage() {
             text: "See the system",
             href: "#funnel"
           }}
-          introDelay={1.4}
+          introDelay={hasSeenSplash ? 0 : 1.8}
         />
       </div>
 
