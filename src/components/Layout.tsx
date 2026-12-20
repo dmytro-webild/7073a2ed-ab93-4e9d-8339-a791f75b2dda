@@ -95,11 +95,15 @@ export default function Layout() {
               links: [
                 {
                   text: "LinkedIn",
-                  href: "https://linkedin.com/in/akshay-jain"
+                  href: "https://www.linkedin.com/in/akshayjain360/"
                 },
                 {
-                  text: "Email: ",
-                  href: "#contact"
+                  text: "jain112akshay@gmail.com",
+                  href: "mailto:jain112akshay@gmail.com"
+                },
+                {
+                  text: "+91-6232111243",
+                  href: "tel:+916232111243"
                 }
               ]
             }
