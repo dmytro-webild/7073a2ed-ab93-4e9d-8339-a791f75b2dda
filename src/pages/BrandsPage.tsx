@@ -8,6 +8,7 @@ interface BrandItem {
   framework: string;
   scope: string;
   description: string;
+  logoSrc?: string;
 }
 
 const BRANDS: BrandItem[] = [
@@ -18,6 +19,7 @@ const BRANDS: BrandItem[] = [
     framework: "Systemic Consistency & Multi-touch Trust",
     scope: "3-Year National Corporate Contract",
     description: "Managed multi-year trade collateral, nationwide exhibition displays, and corporate merchandise deployment.",
+    logoSrc: "https://storage.googleapis.com/webild/users/user_3NdPxEtZ2hEMUp9VxodqhAtbwvo/uploaded-1797781686097-w11bx52r.jpg",
   },
   {
     id: "db",
@@ -26,6 +28,7 @@ const BRANDS: BrandItem[] = [
     framework: "AIDA + Fogg Behavior Model",
     scope: "Virtual Expo & SMS Journey (14-16 June 2024)",
     description: "Architected print-to-metaverse conversion journey using missed call SMS prompts and custom 360° virtual booths.",
+    logoSrc: "https://storage.googleapis.com/webild/users/user_3NdPxEtZ2hEMUp9VxodqhAtbwvo/uploaded-1797781686096-bweafat0.png",
   },
   {
     id: "phoenix",
@@ -50,6 +53,7 @@ const BRANDS: BrandItem[] = [
     framework: "Mere Exposure Effect",
     scope: "Outdoor & Regional Signage Network",
     description: "Consistent high-visibility outdoor signage across key regional traffic corridors.",
+    logoSrc: "https://storage.googleapis.com/webild/users/user_3NdPxEtZ2hEMUp9VxodqhAtbwvo/uploaded-1797781686096-pbxplals.jpg",
   },
   {
     id: "moira",
@@ -82,6 +86,7 @@ const BRANDS: BrandItem[] = [
     framework: "Physical Touchpoint Branding",
     scope: "National Campaign Merchandise",
     description: "Custom event apparel and campaign merchandise for nationwide customer touchpoints.",
+    logoSrc: "https://storage.googleapis.com/webild/users/user_3NdPxEtZ2hEMUp9VxodqhAtbwvo/uploaded-1797781686096-r3k4kebh.png",
   },
 ];
 
@@ -122,8 +127,15 @@ export default function BrandsPage() {
                   <span className="text-[length:var(--text-label)] font-mono text-[#F4A63A] px-2.5 py-1 bg-[#7A1F2E]/40 border border-[#7A1F2E] uppercase tracking-[var(--label-tracking)]">
                     {brand.industry}
                   </span>
+                  {brand.logoSrc && (
+                    <img
+                      src={brand.logoSrc}
+                      alt={`${brand.name} logo`}
+                      className="h-6 w-auto max-w-[5rem] object-contain rounded bg-white/10 p-0.5 border border-white/20"
+                    />
+                  )}
                 </div>
-                <h2 className="text-[length:var(--text-h2)] font-light text-foreground mb-2">
+                <h2 className="text-[length:var(--text-h2)] font-light text-foreground mb-2 flex items-center gap-2">
                   {brand.name}
                 </h2>
                 <div className="text-[length:var(--text-label)] font-mono text-[#F4A63A] mb-3 uppercase tracking-[var(--label-tracking)]">

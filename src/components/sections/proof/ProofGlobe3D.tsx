@@ -1,8 +1,45 @@
 import { useRef } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
+import { Html } from "@react-three/drei";
 import { Link } from "react-router-dom";
 import * as THREE from "three";
 import BlurReveal from "@/components/kit/BlurReveal";
+
+const AKSHAY_PHOTO =
+  "https://storage.googleapis.com/webild/users/user_3NdPxEtZ2hEMUp9VxodqhAtbwvo/uploaded-1797781686095-ng4dnorv.jpg";
+
+interface ClientLogo {
+  name: string;
+  logoSrc?: string;
+}
+
+const CLIENT_LOGOS: ClientLogo[] = [
+  {
+    name: "Bank of India",
+    logoSrc:
+      "https://storage.googleapis.com/webild/users/user_3NdPxEtZ2hEMUp9VxodqhAtbwvo/uploaded-1797781686096-pbxplals.jpg",
+  },
+  {
+    name: "Bank of Baroda",
+    logoSrc:
+      "https://storage.googleapis.com/webild/users/user_3NdPxEtZ2hEMUp9VxodqhAtbwvo/uploaded-1797781686096-r3k4kebh.png",
+  },
+  {
+    name: "Dainik Bhaskar",
+    logoSrc:
+      "https://storage.googleapis.com/webild/users/user_3NdPxEtZ2hEMUp9VxodqhAtbwvo/uploaded-1797781686096-bweafat0.png",
+  },
+  {
+    name: "Client Partner",
+    logoSrc:
+      "https://storage.googleapis.com/webild/users/user_3NdPxEtZ2hEMUp9VxodqhAtbwvo/uploaded-1797781686097-w11bx52r.jpg",
+  },
+  { name: "Kirloskar" },
+  { name: "V-Guard" },
+  { name: "Moira Sariya" },
+  { name: "Cavora" },
+  { name: "Phoenix Citadel" },
+];
 
 function OrbitingSphere() {
   const groupRef = useRef<THREE.Group>(null);
@@ -10,59 +47,80 @@ function OrbitingSphere() {
 
   useFrame((_, delta) => {
     if (groupRef.current) {
-      groupRef.current.rotation.y += delta * 0.3;
+      groupRef.current.rotation.y += delta * 0.25;
     }
     if (coreRef.current) {
-      coreRef.current.rotation.x += delta * 0.2;
+      coreRef.current.rotation.x += delta * 0.15;
+      coreRef.current.rotation.y += delta * 0.1;
     }
   });
 
-  const logos = [
-    "Bank of India",
-    "Kirloskar",
-    "V-Guard",
-    "Dainik Bhaskar",
-    "Moira Sariya",
-    "Aditya Dev",
-    "Phoenix Citadel",
-    "Bank of Baroda",
-    "Cavora",
-  ];
-
   return (
     <group>
-      {/* Central Glowing Core */}
+      {/* Central Akshay Jain Photo Badge */}
+      <Html center position={[0, 0, 0]}>
+        <div className="relative group flex flex-col items-center">
+          <div className="relative w-20 h-20 sm:w-24 sm:h-24 rounded-full p-1 bg-gradient-to-tr from-[#7A1F2E] via-[#F4A63A] to-[#7A1F2E] shadow-[0_0_30px_rgba(244,166,58,0.75)] transition-transform duration-300 group-hover:scale-105">
+            <img
+              src={AKSHAY_PHOTO}
+              alt="Akshay Jain"
+              className="w-full h-full object-cover rounded-full border border-black/40"
+            />
+          </div>
+          <div className="mt-1.5 whitespace-nowrap rounded-full border border-[#F4A63A]/70 bg-[#0A0A0A]/90 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[var(--label-tracking)] text-[#F4A63A] shadow-md">
+            Akshay Jain · 360°
+          </div>
+        </div>
+      </Html>
+
+      {/* Wireframe Orbiting Core Sphere */}
       <mesh ref={coreRef}>
-        <sphereGeometry args={[1.2, 32, 32]} />
-        <meshPhysicalMaterial
+        <sphereGeometry args={[1.5, 24, 24]} />
+        <meshStandardMaterial
           color="#7A1F2E"
-          emissive="#F4A63A"
-          emissiveIntensity={0.6}
-          roughness={0.1}
-          metalness={0.2}
-          wireframe={false}
+          emissive="#7A1F2E"
+          emissiveIntensity={0.4}
+          wireframe
+          transparent
+          opacity={0.3}
         />
       </mesh>
 
-      {/* Orbiting Logo Rings */}
+      {/* Orbiting Client Logos & Badges */}
       <group ref={groupRef}>
-        {logos.map((_, i) => {
-          const angle = (i / logos.length) * Math.PI * 2;
-          const radius = 2.4;
+        {CLIENT_LOGOS.map((client, i) => {
+          const angle = (i / CLIENT_LOGOS.length) * Math.PI * 2;
+          const radius = 2.7;
           const x = Math.sin(angle) * radius;
           const z = Math.cos(angle) * radius;
-          const y = Math.sin(i * 1.5) * 0.4;
+          const y = Math.sin(i * 1.7) * 0.6;
 
           return (
             <group key={i} position={[x, y, z]}>
               <mesh>
-                <boxGeometry args={[0.3, 0.3, 0.3]} />
+                <sphereGeometry args={[0.07, 12, 12]} />
                 <meshStandardMaterial
                   color="#F4A63A"
                   emissive="#F4A63A"
-                  emissiveIntensity={0.7}
+                  emissiveIntensity={0.8}
                 />
               </mesh>
+              <Html center distanceFactor={7.5}>
+                <div className="flex items-center gap-1.5 rounded-full border border-[#F4A63A]/50 bg-[#0A0A0A]/90 px-2.5 py-1 text-xs shadow-lg backdrop-blur-md transition-all duration-300 hover:border-[#F4A63A] hover:bg-[#7A1F2E]/80 whitespace-nowrap">
+                  {client.logoSrc ? (
+                    <img
+                      src={client.logoSrc}
+                      alt={client.name}
+                      className="h-4 w-4 rounded-full bg-white/20 object-contain p-0.5"
+                    />
+                  ) : (
+                    <span className="h-2 w-2 rounded-full bg-[#F4A63A]" />
+                  )}
+                  <span className="font-mono text-[11px] font-medium text-foreground">
+                    {client.name}
+                  </span>
+                </div>
+              </Html>
             </group>
           );
         })}
@@ -101,16 +159,16 @@ export default function ProofGlobe3D() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
           {/* 3D Orbiting Logos Canvas */}
           <div className="lg:col-span-5 h-[380px] md:h-[440px] border border-border bg-[color-mix(in_srgb,var(--background)_85%,transparent)] p-6 backdrop-blur-[14px] relative overflow-hidden flex flex-col justify-between">
-            <div className="absolute inset-0 pointer-events-none">
-              <Canvas camera={{ position: [0, 0, 5], fov: 45 }}>
-                <ambientLight intensity={0.8} />
+            <div className="absolute inset-0">
+              <Canvas camera={{ position: [0, 0, 5.2], fov: 45 }}>
+                <ambientLight intensity={0.9} />
                 <pointLight position={[5, 5, 5]} intensity={1.8} color="#F4A63A" />
                 <pointLight position={[-5, -5, -5]} intensity={1.0} color="#7A1F2E" />
                 <OrbitingSphere />
               </Canvas>
             </div>
 
-            <div className="relative z-10 flex justify-between items-center">
+            <div className="relative z-10 flex justify-between items-center pointer-events-none">
               <span className="text-[length:var(--text-label)] font-mono text-[#F4A63A] bg-[#7A1F2E]/40 px-3 py-1 border border-[#7A1F2E] uppercase tracking-[var(--label-tracking)]">
                 3D Brand Ecosystem Sphere
               </span>
