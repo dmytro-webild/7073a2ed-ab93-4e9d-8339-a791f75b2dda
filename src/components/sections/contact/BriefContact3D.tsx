@@ -1,8 +1,21 @@
-import { useRef } from "react";
+import { useRef, Suspense } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
+import { useTexture } from "@react-three/drei";
 import * as THREE from "three";
 import BlurReveal from "@/components/kit/BlurReveal";
 import { useSiteForm } from "@/components/kit/submitForm";
+
+const PROFILE_IMAGE_URL = "https://storage.googleapis.com/webild/users/user_3NdPxEtZ2hEMUp9VxodqhAtbwvo/uploaded-1797794800422-49mkk4g6.jpg";
+
+function DoorwayProfilePicture() {
+  const texture = useTexture(PROFILE_IMAGE_URL);
+  return (
+    <mesh position={[0, 0, -0.05]}>
+      <planeGeometry args={[2.5, 3.5]} />
+      <meshBasicMaterial map={texture} />
+    </mesh>
+  );
+}
 
 function Doorway3D() {
   const leftDoor = useRef<THREE.Mesh>(null);
@@ -10,8 +23,8 @@ function Doorway3D() {
 
   useFrame((_, delta) => {
     if (leftDoor.current && rightDoor.current) {
-      leftDoor.current.rotation.y = THREE.MathUtils.lerp(leftDoor.current.rotation.y, -Math.PI * 0.4, delta * 2);
-      rightDoor.current.rotation.y = THREE.MathUtils.lerp(rightDoor.current.rotation.y, Math.PI * 0.4, delta * 2);
+      leftDoor.current.rotation.y = THREE.MathUtils.lerp(leftDoor.current.rotation.y, -Math.PI * 0.45, delta * 2);
+      rightDoor.current.rotation.y = THREE.MathUtils.lerp(rightDoor.current.rotation.y, Math.PI * 0.45, delta * 2);
     }
   });
 
@@ -22,11 +35,24 @@ function Doorway3D() {
         <boxGeometry args={[3.2, 4.2, 0.2]} />
         <meshStandardMaterial color="#7A1F2E" roughness={0.3} metalness={0.4} />
       </mesh>
-      {/* Inner Portal Light */}
-      <mesh position={[0, 0, -0.1]}>
-        <planeGeometry args={[2.8, 3.8]} />
+
+      {/* Inner Frame Accent / Border */}
+      <mesh position={[0, 0, -0.08]}>
+        <planeGeometry args={[2.65, 3.65]} />
         <meshBasicMaterial color="#F4A63A" />
       </mesh>
+
+      {/* Inner Portal Light / Profile Picture */}
+      <Suspense
+        fallback={
+          <mesh position={[0, 0, -0.05]}>
+            <planeGeometry args={[2.5, 3.5]} />
+            <meshBasicMaterial color="#F4A63A" />
+          </mesh>
+        }
+      >
+        <DoorwayProfilePicture />
+      </Suspense>
 
       {/* Left Door Leaf */}
       <mesh ref={leftDoor} position={[-1.4, 0, 0.1]}>
