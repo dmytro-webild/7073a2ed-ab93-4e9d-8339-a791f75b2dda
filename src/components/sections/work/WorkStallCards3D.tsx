@@ -22,8 +22,8 @@ const PROJECTS: ProjectCard[] = [
     category: "Virtual Expo & Metaverse",
     frameworkLens: "AIDA + Fogg Behavior Model",
     description: "Designed a 360° virtual exhibition platform connecting print media readers directly to interactive brand booths via missed call SMS triggers.",
-    imageSrc: "https://img.b2bpic.net/free-photo/view-futuristic-vr-glasses-metaverse-concept_23-2151624023.jpg",
-    imageAlt: "Virtual reality exhibition booth concept",
+    imageSrc: "https://img.b2bpic.net/free-photo/female-architect-using-virtual-reality-goggles-empty-apartment-real-estate-agent-talking-with-client-background_482257-29447.jpg",
+    imageAlt: "Female architect using virtual reality goggles in empty apartment and real estate agent talking with client in the backg",
   },
   {
     id: "moira-sariya",
@@ -32,8 +32,8 @@ const PROJECTS: ProjectCard[] = [
     category: "Industrial & Experiential",
     frameworkLens: "Experiential Engagement",
     description: "Built an interactive 3D and AI structural showcase allowing architects and contractors to test steel strength simulations in real time.",
-    imageSrc: "https://img.b2bpic.net/free-photo/construction-site-silhouettes_1122-870.jpg",
-    imageAlt: "Industrial steel structure and construction site",
+    imageSrc: "https://img.b2bpic.net/free-photo/low-angle-view-building-ceiling_1359-966.jpg",
+    imageAlt: "Low angle view of building ceiling",
   },
   {
     id: "metro-greens",
@@ -42,8 +42,8 @@ const PROJECTS: ProjectCard[] = [
     category: "PropTech Walkthrough",
     frameworkLens: "Immersive Decision Funnel",
     description: "Created photorealistic 3D virtual walkthroughs of residential township layouts, accelerating pre-booking decisions for buyers.",
-    imageSrc: "https://img.b2bpic.net/free-photo/modern-luxury-house-architectural-design_23-2150965355.jpg",
-    imageAlt: "Modern luxury township architectural design",
+    imageSrc: "https://img.b2bpic.net/free-photo/neo-brutalism-inspired-building_23-2151004648.jpg",
+    imageAlt: "Neo-brutalism inspired building",
   },
   {
     id: "phoenix-citadel",
@@ -52,8 +52,8 @@ const PROJECTS: ProjectCard[] = [
     category: "Guerrilla & Trade Marketing",
     frameworkLens: "Purple Cow (Seth Godin)",
     description: "Designed and deployed oversized 3D retail bag installations inside Central India's largest shopping mall to disrupt footfall and drive viral sharing.",
-    imageSrc: "https://img.b2bpic.net/free-photo/interior-modern-shopping-mall-with-escalator_23-2148130388.jpg",
-    imageAlt: "Interior of modern shopping mall atrium",
+    imageSrc: "https://img.b2bpic.net/free-photo/cinematic-style-mall_23-2151551294.jpg",
+    imageAlt: "Cinematic style mall",
   },
   {
     id: "v-guard",
@@ -62,8 +62,8 @@ const PROJECTS: ProjectCard[] = [
     category: "Retail Point-of-Sale",
     frameworkLens: "Mere Exposure Effect",
     description: "Standardized point-of-sale display structures across electrical retail outlets, ensuring high visual frequency and brand recall.",
-    imageSrc: "https://img.b2bpic.net/free-photo/hardware-store-shelves-stocked-tools-appliances_23-2149362876.jpg",
-    imageAlt: "Hardware store shelves stocked with retail appliances",
+    imageSrc: "https://img.b2bpic.net/free-photo/shelves-with-food-unfocused_1203-845.jpg",
+    imageAlt: "Shelves with food unfocused",
   },
   {
     id: "kirloskar",
@@ -72,8 +72,8 @@ const PROJECTS: ProjectCard[] = [
     category: "Enterprise Brand System",
     frameworkLens: "Systemic Consistency & Multi-touch Trust",
     description: "Secured and executed a 3-year national contract for corporate trade collateral, exhibition booth design, and merchandise distribution.",
-    imageSrc: "https://img.b2bpic.net/free-photo/warehouse-logistics-distribution-center_23-2149156321.jpg",
-    imageAlt: "Industrial manufacturing and logistics distribution center",
+    imageSrc: "https://img.b2bpic.net/free-photo/medium-shot-woman-working_23-2148902524.jpg",
+    imageAlt: "Medium shot woman working",
   },
   {
     id: "bob",
@@ -82,8 +82,8 @@ const PROJECTS: ProjectCard[] = [
     category: "Touchpoint Branding",
     frameworkLens: "Physical Touchpoint Branding",
     description: "Produced high-quality branded event merchandise for staff and customer touchpoints across regional branches during nationwide campaigns.",
-    imageSrc: "https://img.b2bpic.net/free-photo/smiling-young-volunteers-wearing-matching-uniform-t-shirts_23-2149178945.jpg",
-    imageAlt: "Matching branded corporate campaign t-shirts",
+    imageSrc: "https://img.b2bpic.net/free-photo/young-coworkers-standing-near-desk_273609-11387.jpg",
+    imageAlt: "Young coworkers standing near desk",
   },
   {
     id: "cavora",
@@ -92,8 +92,8 @@ const PROJECTS: ProjectCard[] = [
     category: "Full Funnel Brand Launch",
     frameworkLens: "The 7Ps Marketing Mix",
     description: "Orchestrated end-to-end strategy, Shopify e-commerce build, performance ad creatives, and tactile packaging unboxing experience.",
-    imageSrc: "https://img.b2bpic.net/free-photo/elegant-skincare-product-packaging-display_23-2149453289.jpg",
-    imageAlt: "Elegant skincare product packaging display",
+    imageSrc: "https://img.b2bpic.net/free-photo/close-up-nail-polish-floating-water_23-2150963111.jpg",
+    imageAlt: "Close up on nail polish floating on water",
   },
 ];
 
