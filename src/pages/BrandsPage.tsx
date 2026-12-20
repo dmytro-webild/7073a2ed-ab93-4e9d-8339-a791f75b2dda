@@ -98,14 +98,14 @@ export default function BrandsPage() {
         <div>
           <Link
             to="/"
-            className="inline-flex items-center gap-2 font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-[#F4A63A] hover:underline"
+            className="inline-flex items-center gap-2 font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-[#7A1F2E] hover:underline"
           >
             ← Back to Portfolio Home
           </Link>
         </div>
 
         {/* Site Header Pattern */}
-        <div className="flex flex-col gap-4 border border-border bg-[color-mix(in_srgb,var(--background)_85%,transparent)] p-[1.375rem] backdrop-blur-[14px] lg:p-8">
+        <div className="flex flex-col gap-4 border border-border bg-white/70 p-[1.375rem] backdrop-blur-[14px] lg:p-8">
           <BlurReveal as="p" className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-muted-foreground">
             Brand Directory · Enterprise & Retainer Partners
           </BlurReveal>
@@ -120,25 +120,25 @@ export default function BrandsPage() {
           {BRANDS.map((brand) => (
             <div
               key={brand.id}
-              className="kit-card p-6 border border-border bg-[color-mix(in_srgb,var(--background)_85%,transparent)] backdrop-blur-[14px] flex flex-col justify-between hover:border-[#F4A63A]/50 transition-all duration-300"
+              className="kit-card p-6 border border-border bg-white/70 backdrop-blur-[14px] flex flex-col justify-between hover:border-[#7A1F2E]/50 transition-all duration-300"
             >
               <div>
                 <div className="flex items-center justify-between mb-3">
-                  <span className="text-[length:var(--text-label)] font-mono text-[#F4A63A] px-2.5 py-1 bg-[#7A1F2E]/40 border border-[#7A1F2E] uppercase tracking-[var(--label-tracking)]">
+                  <span className="text-[length:var(--text-label)] font-mono text-white px-2.5 py-1 bg-[#7A1F2E] border border-[#7A1F2E] uppercase tracking-[var(--label-tracking)]">
                     {brand.industry}
                   </span>
                   {brand.logoSrc && (
                     <img
                       src={brand.logoSrc}
                       alt={`${brand.name} logo`}
-                      className="h-6 w-auto max-w-[5rem] object-contain rounded bg-white/10 p-0.5 border border-white/20"
+                      className="h-7 w-auto max-w-[5.5rem] object-contain rounded bg-white p-1 border border-[#E5E2DD] shadow-sm"
                     />
                   )}
                 </div>
                 <h2 className="text-[length:var(--text-h2)] font-light text-foreground mb-2 flex items-center gap-2">
                   {brand.name}
                 </h2>
-                <div className="text-[length:var(--text-label)] font-mono text-[#F4A63A] mb-3 uppercase tracking-[var(--label-tracking)]">
+                <div className="text-[length:var(--text-label)] font-mono text-[#7A1F2E] mb-3 uppercase tracking-[var(--label-tracking)]">
                   {brand.scope}
                 </div>
                 <p className="text-[length:var(--text-body)] text-muted-foreground leading-[1.45] mb-6">
@@ -155,7 +155,7 @@ export default function BrandsPage() {
         </div>
 
         {/* Bottom CTA */}
-        <div className="p-8 border border-border bg-[color-mix(in_srgb,var(--background)_85%,transparent)] backdrop-blur-[14px] text-center max-w-xl mx-auto flex flex-col items-center gap-4">
+        <div className="p-8 border border-border bg-white/70 backdrop-blur-[14px] text-center max-w-xl mx-auto flex flex-col items-center gap-4">
           <h3 className="text-[length:var(--text-h3)] font-light text-foreground">
             Ready to build a complete 360° marketing system?
           </h3>
@@ -164,7 +164,7 @@ export default function BrandsPage() {
           </p>
           <Link
             to="/#contact"
-            className="inline-block px-6 py-3 border border-[#F4A63A] bg-[#F4A63A] text-background font-mono text-[length:var(--text-label)] font-bold uppercase tracking-[var(--label-tracking)] transition-colors hover:bg-[#e0952d]"
+            className="inline-block px-6 py-3 border border-[#7A1F2E] bg-[#7A1F2E] text-white font-mono text-[length:var(--text-label)] font-bold uppercase tracking-[var(--label-tracking)] transition-colors hover:bg-[#611824]"
           >
             Submit a Brief ➔
           </Link>

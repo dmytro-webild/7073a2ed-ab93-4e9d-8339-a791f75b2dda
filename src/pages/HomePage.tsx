@@ -30,7 +30,7 @@ export default function HomePage() {
       <IntroSplash onComplete={() => setHasSeenSplash(true)} />
 
       {/* 1. HERO */}
-      <div id="home" data-webild-section="HeroDrift" data-webild-section-id="HeroDrift-1" data-section="home">
+      <div id="home" data-webild-section="HeroDrift" data-webild-section-id="HeroDrift-1" data-section="home" className="bg-[#FFFFFF]">
         <HeroDrift
           title="The 360° marketer."
           description="Strategy, creative and execution across the whole funnel, from first glance to final sale."
@@ -48,7 +48,7 @@ export default function HomePage() {
       </div>
 
       {/* 2. THE 360° WHEEL */}
-      <div id="services" data-webild-section="ServicesTiltCards" data-webild-section-id="ServicesTiltCards-1" data-section="services">
+      <div id="services" data-webild-section="ServicesTiltCards" data-webild-section-id="ServicesTiltCards-1" data-section="services" className="bg-[#F7F5F2]">
         <ServicesTiltCards
           tag="Capabilities"
           title="One person. Every angle."
@@ -87,7 +87,7 @@ export default function HomePage() {
       </div>
 
       {/* 3. STATEMENT */}
-      <div id="stars" data-webild-section="StatementStarPassage" data-webild-section-id="StatementStarPassage-1" data-section="stars">
+      <div id="stars" data-webild-section="StatementStarPassage" data-webild-section-id="StatementStarPassage-1" data-section="stars" className="bg-[#FFFFFF]">
         <StatementStarPassage
           label="Full-Funnel System"
           title="Transforming consumer insights into scalable brand performance."
@@ -95,42 +95,42 @@ export default function HomePage() {
       </div>
 
       {/* 4. THE FUNNEL */}
-      <div id="funnel" data-webild-section="Funnel3D" data-webild-section-id="Funnel3D-1" data-section="funnel">
+      <div id="funnel" data-webild-section="Funnel3D" data-webild-section-id="Funnel3D-1" data-section="funnel" className="bg-[#F7F5F2]">
         <Funnel3D />
       </div>
 
       {/* 5. PURPLE COW */}
-      <div id="purple-cow" data-webild-section="PurpleCow3D" data-webild-section-id="PurpleCow3D-1" data-section="purple-cow">
+      <div id="purple-cow" data-webild-section="PurpleCow3D" data-webild-section-id="PurpleCow3D-1" data-section="purple-cow" className="bg-[#FFFFFF]">
         <PurpleCow3D />
       </div>
 
       {/* 6. THE 7Ps */}
-      <div id="seven-ps" data-webild-section="SevenPs3D" data-webild-section-id="SevenPs3D-1" data-section="seven-ps">
+      <div id="seven-ps" data-webild-section="SevenPs3D" data-webild-section-id="SevenPs3D-1" data-section="seven-ps" className="bg-[#F7F5F2]">
         <SevenPs3D />
       </div>
 
       {/* 7. AIDA + FOGG */}
-      <div id="aida-fogg" data-webild-section="AidaFogg3D" data-webild-section-id="AidaFogg3D-1" data-section="aida-fogg">
+      <div id="aida-fogg" data-webild-section="AidaFogg3D" data-webild-section-id="AidaFogg3D-1" data-section="aida-fogg" className="bg-[#FFFFFF]">
         <AidaFogg3D />
       </div>
 
       {/* 8. MERE EXPOSURE */}
-      <div id="mere-exposure" data-webild-section="MereExposure3D" data-webild-section-id="MereExposure3D-1" data-section="mere-exposure">
+      <div id="mere-exposure" data-webild-section="MereExposure3D" data-webild-section-id="MereExposure3D-1" data-section="mere-exposure" className="bg-[#F7F5F2]">
         <MereExposure3D />
       </div>
 
       {/* 9. WORK */}
-      <div id="work" data-webild-section="WorkStallCards3D" data-webild-section-id="WorkStallCards3D-1" data-section="work">
+      <div id="work" data-webild-section="WorkStallCards3D" data-webild-section-id="WorkStallCards3D-1" data-section="work" className="bg-[#FFFFFF]">
         <WorkStallCards3D />
       </div>
 
       {/* 10. PROOF */}
-      <div id="proof" data-webild-section="ProofGlobe3D" data-webild-section-id="ProofGlobe3D-1" data-section="proof">
+      <div id="proof" data-webild-section="ProofGlobe3D" data-webild-section-id="ProofGlobe3D-1" data-section="proof" className="bg-[#F7F5F2]">
         <ProofGlobe3D />
       </div>
 
       {/* 11. CONTACT */}
-      <div id="contact" data-webild-section="BriefContact3D" data-webild-section-id="BriefContact3D-1" data-section="contact">
+      <div id="contact" data-webild-section="BriefContact3D" data-webild-section-id="BriefContact3D-1" data-section="contact" className="bg-[#FFFFFF]">
         <BriefContact3D />
       </div>
     </>
