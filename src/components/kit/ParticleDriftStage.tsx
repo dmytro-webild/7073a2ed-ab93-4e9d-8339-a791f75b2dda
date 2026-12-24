@@ -247,16 +247,13 @@ export default function ParticleDriftStage({ variant = "drift", set: custom, cla
     const frame = (now: number) => {
       const dt = Math.min((now - last) / 1000, 1 / 20);
       last = now;
+      canvas.style.opacity = String(stageHush('[data-drift="none"]'));
       const list = sections();
       const target = listPos(list);
       pos += (target - pos) * Math.min(1, dt * (reduced ? 20 : 4));
       const i = Math.min(Math.floor(pos), Math.max(list.length - 1, 0));
       const from = list[i]?.k ?? 0;
       const to = list[Math.min(i + 1, list.length - 1)]?.k ?? from;
-
-      // Keep particles visible strictly in hero section (k === 0)
-      const isHero = from === 0 || to === 0;
-      canvas.style.opacity = isHero ? String(stageHush('[data-drift="none"]')) : "0";
       const f = THREE.MathUtils.clamp(pos - i, 0, 1);
       u.uFrom.value = from;
       u.uTo.value = to;

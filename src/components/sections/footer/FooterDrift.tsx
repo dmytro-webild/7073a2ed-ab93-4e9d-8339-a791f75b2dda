@@ -20,22 +20,33 @@ export default function FooterDrift({
   className,
 }: FooterDriftProps) {
   return (
-    <footer aria-label="Footer" className={`relative pb-[var(--gutter)] bg-background text-foreground ${className ?? ""}`}>
-      <div className="mx-auto grid w-[var(--container)] grid-cols-2 gap-8 rounded-2xl border border-border bg-card p-6 md:p-8 shadow-sm lg:grid-cols-[1.6fr_1fr_1fr_1fr]">
-        <div className="col-span-2 grid content-start gap-3 lg:col-span-1">
-          <a href="#home" className="flex items-center gap-2.5 font-heading text-lg font-bold text-foreground">
+    <footer aria-label="Footer" className={`relative pb-[var(--gutter)] ${className ?? ""}`}>
+      <div className="mx-auto grid w-[var(--container)] grid-cols-2 gap-8 border border-border bg-[color-mix(in_srgb,var(--background)_85%,transparent)] p-[1.375rem] backdrop-blur-[14px] lg:grid-cols-[1.6fr_1fr_1fr_1fr] lg:p-8">
+        <div className="col-span-2 grid content-start gap-[1.125rem] lg:col-span-1">
+          <a href="#home" className="flex items-center gap-2.5 text-[length:var(--text-body)]">
             {logoSrc ? (
-              <img src={logoSrc} alt={brand} loading="lazy" decoding="async" className="h-8 w-auto max-w-[14rem] object-contain" />
+              <img src={logoSrc} alt={brand} loading="lazy" decoding="async" className="h-[2rem] w-auto max-w-[14rem] object-contain" />
             ) : (
-              <span>{brand}</span>
+              <>
+                <svg viewBox="0 0 18 18" aria-hidden="true" className="size-[18px]">
+                  <g fill="currentColor">
+                    <circle cx="9" cy="2.2" r="1.3" />
+                    <circle cx="15.8" cy="9" r="1.3" />
+                    <circle cx="9" cy="15.8" r="1.3" />
+                    <circle cx="2.2" cy="9" r="1.3" />
+                    <circle cx="9" cy="9" r="1.6" />
+                  </g>
+                </svg>
+                <p>{brand}</p>
+              </>
             )}
           </a>
-          {note && <p className="max-w-[18.75rem] text-xs font-sans text-muted-foreground leading-relaxed">{note}</p>}
+          {note && <p className="max-w-[18.75rem] text-balance text-[length:var(--text-label)] uppercase leading-[1.35] tracking-[0.02em]">{note}</p>}
         </div>
         {columns.map((col) => (
           <div key={col.title}>
-            <h3 className="mb-3 font-sans text-xs font-semibold text-[#7A1F2E]">{col.title}</h3>
-            <ul className="grid gap-2 text-xs font-sans text-muted-foreground">
+            <h3 className="mb-[1.125rem] font-sans text-[length:var(--text-label)] font-normal uppercase leading-[1.35] tracking-[0.04em]">{col.title}</h3>
+            <ul className="grid gap-2.5 text-[length:var(--text-small)] text-muted-foreground">
               {col.links.map((link) => (
                 <li key={link.text}>
                   <a
@@ -51,7 +62,7 @@ export default function FooterDrift({
             </ul>
           </div>
         ))}
-        {copyright && <p className="col-span-2 border-t border-border pt-6 font-sans text-xs text-muted-foreground lg:col-span-4">{copyright}</p>}
+        {copyright && <p className="col-span-2 border-t border-border pt-6 font-mono text-[length:var(--text-label)] text-muted-foreground lg:col-span-4">{copyright}</p>}
       </div>
     </footer>
   );

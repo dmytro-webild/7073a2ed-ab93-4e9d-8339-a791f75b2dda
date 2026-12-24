@@ -10,7 +10,6 @@ import MereExposure3D from "@/components/sections/mereexposure/MereExposure3D";
 import WorkStallCards3D from "@/components/sections/work/WorkStallCards3D";
 import ProofGlobe3D from "@/components/sections/proof/ProofGlobe3D";
 import BriefContact3D from "@/components/sections/contact/BriefContact3D";
-import PortraitCard from "@/components/sections/portrait/PortraitCard";
 import ParticleDriftStage from "@/components/kit/ParticleDriftStage";
 import IntroSplash from "@/components/loaders/IntroSplash";
 
@@ -46,11 +45,6 @@ export default function HomePage() {
           }}
           introDelay={hasSeenSplash ? 0 : 1.8}
         />
-      </div>
-
-      {/* PORTRAIT */}
-      <div id="portrait" data-webild-section="PortraitCard" data-webild-section-id="PortraitCard-1" data-section="portrait">
-        <PortraitCard />
       </div>
 
       {/* 2. THE 360° WHEEL */}

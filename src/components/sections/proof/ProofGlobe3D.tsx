@@ -1,10 +1,9 @@
-import { useRef, useState } from "react";
+import { useRef } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { Html } from "@react-three/drei";
 import { Link } from "react-router-dom";
 import * as THREE from "three";
 import BlurReveal from "@/components/kit/BlurReveal";
-import Lazy3DCanvas from "@/components/ui/Lazy3DCanvas";
 
 const AKSHAY_PHOTO =
   "https://storage.googleapis.com/webild/users/user_3NdPxEtZ2hEMUp9VxodqhAtbwvo/uploaded-1797781686095-ng4dnorv.jpg";
@@ -12,38 +11,34 @@ const AKSHAY_PHOTO =
 interface ClientLogo {
   name: string;
   logoSrc?: string;
-  shortCode: string;
 }
 
 const CLIENT_LOGOS: ClientLogo[] = [
   {
     name: "Bank of India",
-    shortCode: "BOI",
     logoSrc:
       "https://storage.googleapis.com/webild/users/user_3NdPxEtZ2hEMUp9VxodqhAtbwvo/uploaded-1797781686096-pbxplals.jpg",
   },
   {
     name: "Bank of Baroda",
-    shortCode: "BOB",
     logoSrc:
       "https://storage.googleapis.com/webild/users/user_3NdPxEtZ2hEMUp9VxodqhAtbwvo/uploaded-1797781686096-r3k4kebh.png",
   },
   {
     name: "Dainik Bhaskar",
-    shortCode: "DB",
     logoSrc:
       "https://storage.googleapis.com/webild/users/user_3NdPxEtZ2hEMUp9VxodqhAtbwvo/uploaded-1797781686096-bweafat0.png",
   },
   {
-    name: "Kirloskar",
-    shortCode: "KIR",
+    name: "Client Partner",
     logoSrc:
       "https://storage.googleapis.com/webild/users/user_3NdPxEtZ2hEMUp9VxodqhAtbwvo/uploaded-1797781686097-w11bx52r.jpg",
   },
-  { name: "V-Guard", shortCode: "VG" },
-  { name: "Moira Sariya", shortCode: "MS" },
-  { name: "Cavora", shortCode: "CVR" },
-  { name: "Phoenix Citadel", shortCode: "PHX" },
+  { name: "Kirloskar" },
+  { name: "V-Guard" },
+  { name: "Moira Sariya" },
+  { name: "Cavora" },
+  { name: "Phoenix Citadel" },
 ];
 
 function OrbitingSphere() {
@@ -52,11 +47,11 @@ function OrbitingSphere() {
 
   useFrame((_, delta) => {
     if (groupRef.current) {
-      groupRef.current.rotation.y += delta * 0.2;
+      groupRef.current.rotation.y += delta * 0.25;
     }
     if (coreRef.current) {
-      coreRef.current.rotation.x += delta * 0.1;
-      coreRef.current.rotation.y += delta * 0.08;
+      coreRef.current.rotation.x += delta * 0.15;
+      coreRef.current.rotation.y += delta * 0.1;
     }
   });
 
@@ -64,60 +59,66 @@ function OrbitingSphere() {
     <group>
       {/* Central Akshay Jain Photo Badge */}
       <Html center position={[0, 0, 0]}>
-        <div className="relative group flex flex-col items-center pointer-events-none select-none">
-          <div className="relative w-16 h-16 sm:w-20 sm:h-20 rounded-full p-1 bg-gradient-to-tr from-[#7A1F2E] via-[#F4A63A] to-[#7A1F2E] shadow-md">
+        <div className="relative group flex flex-col items-center">
+          <div className="relative w-20 h-20 sm:w-24 sm:h-24 rounded-full p-1 bg-gradient-to-tr from-[#7A1F2E] via-[#F4A63A] to-[#7A1F2E] shadow-[0_0_30px_rgba(244,166,58,0.75)] transition-transform duration-300 group-hover:scale-105">
             <img
               src={AKSHAY_PHOTO}
               alt="Akshay Jain"
-              className="w-full h-full object-cover rounded-full border border-white"
+              className="w-full h-full object-cover rounded-full border border-black/40"
             />
           </div>
-          <div className="mt-1 whitespace-nowrap rounded-full border border-[#7A1F2E]/30 bg-card px-2.5 py-0.5 font-sans text-[10px] font-semibold text-[#7A1F2E] shadow-sm">
+          <div className="mt-1.5 whitespace-nowrap rounded-full border border-[#F4A63A]/70 bg-[#0A0A0A]/90 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[var(--label-tracking)] text-[#F4A63A] shadow-md">
             Akshay Jain · 360°
           </div>
         </div>
       </Html>
 
-      {/* Core Sphere */}
+      {/* Wireframe Orbiting Core Sphere */}
       <mesh ref={coreRef}>
-        <sphereGeometry args={[1.3, 20, 20]} />
+        <sphereGeometry args={[1.5, 24, 24]} />
         <meshStandardMaterial
           color="#7A1F2E"
+          emissive="#7A1F2E"
+          emissiveIntensity={0.4}
           wireframe
           transparent
-          opacity={0.2}
+          opacity={0.3}
         />
       </mesh>
 
-      {/* Orbiting Logo Tiles */}
+      {/* Orbiting Client Logos & Badges */}
       <group ref={groupRef}>
         {CLIENT_LOGOS.map((client, i) => {
           const angle = (i / CLIENT_LOGOS.length) * Math.PI * 2;
-          const radius = 2.1;
+          const radius = 2.7;
           const x = Math.sin(angle) * radius;
           const z = Math.cos(angle) * radius;
-          const y = Math.sin(i * 1.5) * 0.45;
+          const y = Math.sin(i * 1.7) * 0.6;
 
           return (
             <group key={i} position={[x, y, z]}>
               <mesh>
-                <sphereGeometry args={[0.04, 10, 10]} />
-                <meshStandardMaterial color="#F4A63A" />
+                <sphereGeometry args={[0.07, 12, 12]} />
+                <meshStandardMaterial
+                  color="#F4A63A"
+                  emissive="#F4A63A"
+                  emissiveIntensity={0.8}
+                />
               </mesh>
-              <Html center distanceFactor={8.5}>
-                <div className="flex flex-col items-center justify-center w-14 h-14 sm:w-16 sm:h-16 rounded-xl border border-border bg-white p-2 shadow-md hover:scale-105 transition-transform">
+              <Html center distanceFactor={7.5}>
+                <div className="flex items-center gap-1.5 rounded-full border border-[#F4A63A]/50 bg-[#0A0A0A]/90 px-2.5 py-1 text-xs shadow-lg backdrop-blur-md transition-all duration-300 hover:border-[#F4A63A] hover:bg-[#7A1F2E]/80 whitespace-nowrap">
                   {client.logoSrc ? (
                     <img
                       src={client.logoSrc}
                       alt={client.name}
-                      className="w-full h-full object-contain"
+                      className="h-4 w-4 rounded-full bg-white/20 object-contain p-0.5"
                     />
                   ) : (
-                    <div className="flex flex-col items-center justify-center w-full h-full rounded-lg bg-[#7A1F2E] text-white p-1 text-center">
-                      <span className="font-sans text-xs font-bold leading-none">{client.shortCode}</span>
-                      <span className="font-sans text-[8px] font-medium truncate max-w-full leading-tight mt-0.5 opacity-90">{client.name}</span>
-                    </div>
+                    <span className="h-2 w-2 rounded-full bg-[#F4A63A]" />
                   )}
+                  <span className="font-mono text-[11px] font-medium text-foreground">
+                    {client.name}
+                  </span>
                 </div>
               </Html>
             </group>
@@ -128,33 +129,7 @@ function OrbitingSphere() {
   );
 }
 
-function LogoGridFallback() {
-  return (
-    <div className="w-full h-full flex flex-col items-center justify-center p-6 text-center">
-      <span className="text-xs font-semibold text-[#7A1F2E] uppercase tracking-wide mb-3">
-        Brand Ecosystem & Partners
-      </span>
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 w-full max-w-md">
-        {CLIENT_LOGOS.map((client, i) => (
-          <div key={i} className="flex flex-col items-center justify-center p-3 rounded-xl border border-border bg-white shadow-sm h-16">
-            {client.logoSrc ? (
-              <img src={client.logoSrc} alt={client.name} className="h-8 w-8 object-contain" />
-            ) : (
-              <div className="flex flex-col items-center justify-center w-full h-full rounded-lg bg-[#7A1F2E] text-white p-1 text-center">
-                <span className="font-sans text-xs font-bold">{client.shortCode}</span>
-                <span className="font-sans text-[8px] font-medium truncate max-w-full">{client.name}</span>
-              </div>
-            )}
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
-
 export default function ProofGlobe3D() {
-  const [showMore, setShowMore] = useState(false);
-
   const stats = [
     { label: "Annual Recurring Billing (3 accounts)", value: "₹50 lakh+" },
     { label: "Active Brand Clients", value: "10+" },
@@ -163,74 +138,90 @@ export default function ProofGlobe3D() {
   ];
 
   return (
-    <section className="relative py-[var(--section-space)] text-foreground bg-background">
-      <div className="mx-auto flex w-[var(--container)] flex-col gap-6">
-        {/* Headline & Subline */}
-        <div className="flex flex-col gap-3 rounded-2xl border border-border bg-card p-6 md:p-8 shadow-sm">
+    <section className="relative py-[var(--section-space)] text-foreground">
+      <div className="mx-auto flex w-[var(--container)] flex-col gap-[clamp(1.5rem,3vw,3rem)]">
+        {/* Site Header Pattern */}
+        <div className="flex flex-col gap-4 border border-border bg-[color-mix(in_srgb,var(--background)_85%,transparent)] p-[1.375rem] backdrop-blur-[14px] lg:p-8">
           <div className="flex flex-wrap items-center justify-between gap-4">
-            <span className="font-sans text-xs font-semibold text-[#7A1F2E]">
-              Verified Impact Metrics
-            </span>
+            <BlurReveal as="p" className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-muted-foreground">
+              10 · Verified Impact Metrics
+            </BlurReveal>
             <Link
               to="/brands"
-              className="inline-flex items-center gap-2 border border-[#7A1F2E] bg-[#7A1F2E] px-4 py-1.5 rounded-full font-sans text-xs font-medium text-white hover:bg-[#621824] transition-colors"
+              className="inline-flex items-center gap-2 border border-[#F4A63A]/40 bg-[#7A1F2E] px-4 py-2 font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-foreground transition-all hover:bg-[#912638]"
             >
               Brands I've worked with ➔
             </Link>
           </div>
-          <BlurReveal as="h2" words="Proof of performance." delay={0.05} className="text-[length:var(--text-h2)] font-heading font-medium text-foreground" />
-          <p className="text-[length:var(--text-body)] text-muted-foreground">
-            Measurable results across national corporate contracts and enterprise accounts.
-          </p>
+          <BlurReveal as="h2" words="Proof of performance." delay={0.05} className="max-w-[20ch] text-balance text-[length:var(--text-h1)] font-light" />
         </div>
 
-        {/* Visual: Orbiting Brand Sphere with overflow-visible to prevent clipping */}
-        <div className="rounded-2xl border border-border bg-card p-4 md:p-6 shadow-sm relative overflow-visible min-h-[400px] md:min-h-[460px] flex flex-col justify-between">
-          <div className="w-full h-[340px] md:h-[400px] relative overflow-visible">
-            <Lazy3DCanvas fallback={<LogoGridFallback />}>
-              <Canvas camera={{ position: [0, 0, 7.8], fov: 45 }}>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+          {/* 3D Orbiting Logos Canvas */}
+          <div className="lg:col-span-5 h-[380px] md:h-[440px] border border-border bg-[color-mix(in_srgb,var(--background)_85%,transparent)] p-6 backdrop-blur-[14px] relative overflow-hidden flex flex-col justify-between">
+            <div className="absolute inset-0">
+              <Canvas camera={{ position: [0, 0, 5.2], fov: 45 }}>
                 <ambientLight intensity={0.9} />
-                <directionalLight position={[5, 5, 5]} intensity={1.5} color="#F4A63A" />
-                <directionalLight position={[-5, -5, -5]} intensity={0.8} color="#7A1F2E" />
+                <pointLight position={[5, 5, 5]} intensity={1.8} color="#F4A63A" />
+                <pointLight position={[-5, -5, -5]} intensity={1.0} color="#7A1F2E" />
                 <OrbitingSphere />
               </Canvas>
-            </Lazy3DCanvas>
+            </div>
+
+            <div className="relative z-10 flex justify-between items-center pointer-events-none">
+              <span className="text-[length:var(--text-label)] font-mono text-[#F4A63A] bg-[#7A1F2E]/40 px-3 py-1 border border-[#7A1F2E] uppercase tracking-[var(--label-tracking)]">
+                3D Brand Ecosystem Sphere
+              </span>
+            </div>
+
+            <div className="relative z-10 bg-[color-mix(in_srgb,var(--background)_90%,transparent)] p-4 border border-border backdrop-blur-md flex justify-between items-center">
+              <span className="text-[length:var(--text-label)] font-mono text-muted-foreground uppercase">
+                Enterprise & Trade Partners
+              </span>
+              <Link to="/brands" className="text-[length:var(--text-label)] font-mono text-[#F4A63A] underline uppercase tracking-[var(--label-tracking)]">
+                View All Logos
+              </Link>
+            </div>
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-border">
-            <span className="font-sans text-xs font-medium text-[#7A1F2E]">
-              3D Brand Ecosystem Sphere
-            </span>
-            <button
-              onClick={() => setShowMore(!showMore)}
-              className="btn-secondary text-xs px-4 py-1.5"
-            >
-              {showMore ? "Less" : "More"}
-            </button>
-          </div>
-        </div>
-
-        {/* Extra Detail behind More Button */}
-        {showMore && (
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 animate-fadeIn">
+          {/* Metric Counters Grid */}
+          <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
             {stats.map((stat, i) => (
               <div
                 key={i}
-                className="p-6 rounded-xl border border-border bg-card shadow-sm flex flex-col justify-between"
+                className="kit-card p-6 border border-border bg-[color-mix(in_srgb,var(--background)_85%,transparent)] backdrop-blur-[14px] flex flex-col justify-between hover:border-[#F4A63A]/50 transition-colors"
               >
-                <div className="font-sans text-xs font-semibold text-[#7A1F2E] mb-2">
+                <div className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-[#F4A63A] mb-3">
                   Metric 0{i + 1}
                 </div>
-                <div className="text-3xl font-heading text-foreground mb-1">
+                <div className="text-3xl md:text-4xl font-light font-heading text-foreground mb-2">
                   {stat.value}
                 </div>
-                <div className="text-sm font-sans text-muted-foreground">
+                <div className="text-[length:var(--text-body)] font-sans text-muted-foreground leading-[1.45]">
                   {stat.label}
                 </div>
               </div>
             ))}
+
+            {/* Direct CTA box */}
+            <div className="sm:col-span-2 p-6 border border-[#F4A63A]/40 bg-[color-mix(in_srgb,var(--background)_90%,transparent)] backdrop-blur-[14px] flex flex-col sm:flex-row items-center justify-between gap-4">
+              <div>
+                <div className="text-[length:var(--text-body)] font-medium font-sans text-foreground mb-1">
+                  Explore full brand portfolio & client testimonials
+                </div>
+                <div className="text-[length:var(--text-small)] font-sans text-muted-foreground">
+                  View complete breakdown of brand strategy cases across retail, industrial and digital.
+                </div>
+              </div>
+              <Link
+                to="/brands"
+                className="whitespace-nowrap px-4 py-2 border border-[#F4A63A] bg-[#F4A63A] text-background font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] transition-colors hover:bg-[#e0952d]"
+              >
+                Brand Directory ➔
+              </Link>
+            </div>
           </div>
-        )}
+        </div>
       </div>
     </section>
   );

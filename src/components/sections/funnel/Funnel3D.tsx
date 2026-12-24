@@ -1,9 +1,10 @@
-import { useState, useRef } from "react";
+import { useState, useRef, useMemo } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import * as THREE from "three";
+import { Sparkles } from "@react-three/drei";
 import BlurReveal from "@/components/kit/BlurReveal";
-import Lazy3DCanvas from "@/components/ui/Lazy3DCanvas";
 
+// Funnel glass geometry matching wide cone tapering to stem cylinder
 function FunnelMesh({ activeZone }: { activeZone: number }) {
   const meshRef = useRef<THREE.Group>(null);
 
@@ -22,60 +23,127 @@ function FunnelMesh({ activeZone }: { activeZone: number }) {
       {/* Top Rim */}
       <mesh position={[0, 2.2, 0]}>
         <torusGeometry args={[1.5, 0.08, 16, 32]} />
-        <meshStandardMaterial color="#F4A63A" roughness={0.3} metalness={0.2} />
+        <meshPhysicalMaterial
+          color="#F4A63A"
+          roughness={0.1}
+          metalness={0.2}
+          transmission={0.6}
+          thickness={0.5}
+          emissive="#F4A63A"
+          emissiveIntensity={0.3}
+        />
       </mesh>
 
       {/* TOFU Wide Cone */}
       <mesh position={[0, 1.2, 0]}>
         <cylinderGeometry args={[1.5, 0.7, 1.8, 32, 1, true]} />
-        <meshStandardMaterial
+        <meshPhysicalMaterial
           color={coneColor}
           transparent
-          opacity={0.7}
+          opacity={0.6}
+          roughness={0.2}
+          metalness={0.1}
+          transmission={0.7}
           side={THREE.DoubleSide}
+          wireframe={false}
+          emissive={activeZone === 0 ? "#F4A63A" : "#000000"}
+          emissiveIntensity={activeZone === 0 ? 0.6 : 0.1}
         />
       </mesh>
 
-      {/* MOFU Middle */}
+      {/* MOFU Tapering Middle */}
       <mesh position={[0, 0.1, 0]}>
         <cylinderGeometry args={[0.7, 0.35, 1.2, 32, 1, true]} />
-        <meshStandardMaterial
+        <meshPhysicalMaterial
           color={midColor}
           transparent
-          opacity={0.8}
+          opacity={0.7}
+          roughness={0.2}
+          transmission={0.7}
           side={THREE.DoubleSide}
+          emissive={activeZone === 1 ? "#F4A63A" : "#000000"}
+          emissiveIntensity={activeZone === 1 ? 0.6 : 0.1}
         />
       </mesh>
 
-      {/* BOFU Stem */}
+      {/* BOFU Stem Cylinder */}
       <mesh position={[0, -1.2, 0]}>
         <cylinderGeometry args={[0.35, 0.35, 1.6, 32, 1, true]} />
-        <meshStandardMaterial
+        <meshPhysicalMaterial
           color={stemColor}
           transparent
-          opacity={0.9}
+          opacity={0.8}
+          roughness={0.15}
+          transmission={0.7}
           side={THREE.DoubleSide}
+          emissive={activeZone === 2 ? "#F4A63A" : "#000000"}
+          emissiveIntensity={activeZone === 2 ? 0.7 : 0.1}
         />
       </mesh>
     </group>
   );
 }
 
-function FunnelFallback() {
+// Falling Particles moving inside the funnel
+function FunnelParticles({ activeZone }: { activeZone: number }) {
+  const count = 120;
+  const particlesRef = useRef<THREE.Points>(null);
+
+  const [positions, speeds] = useMemo(() => {
+    const pos = new Float32Array(count * 3);
+    const spd = new Float32Array(count);
+    for (let i = 0; i < count; i++) {
+      const pseudoR1 = (Math.sin(i * 12.9898 + 78.233) * 43758.5453) % 1;
+      const pseudoR2 = (Math.sin(i * 39.3463 + 11.123) * 23421.1231) % 1;
+      const radius = Math.abs(pseudoR1) * 1.3;
+      const angle = Math.abs(pseudoR2) * Math.PI * 2;
+      const y = Math.abs(pseudoR1) * 4 - 2;
+      pos[i * 3] = Math.cos(angle) * radius * (y > 0 ? (y + 2) / 4 : 0.3);
+      pos[i * 3 + 1] = y;
+      pos[i * 3 + 2] = Math.sin(angle) * radius * (y > 0 ? (y + 2) / 4 : 0.3);
+      spd[i] = 0.02 + Math.abs(pseudoR2) * 0.03;
+    }
+    return [pos, spd];
+  }, []);
+
+  useFrame(() => {
+    if (!particlesRef.current) return;
+    const posAttr = particlesRef.current.geometry.attributes.position as THREE.BufferAttribute;
+    const array = posAttr.array as Float32Array;
+
+    for (let i = 0; i < count; i++) {
+      array[i * 3 + 1] -= speeds[i];
+      if (array[i * 3 + 1] < -2.2) {
+        array[i * 3 + 1] = 2.2;
+        const angle = Math.random() * Math.PI * 2;
+        const r = Math.random() * 1.2;
+        array[i * 3] = Math.cos(angle) * r;
+        array[i * 3 + 2] = Math.sin(angle) * r;
+      }
+    }
+    posAttr.needsUpdate = true;
+  });
+
+  const particleColor = activeZone === 0 ? "#F4A63A" : activeZone === 1 ? "#E08027" : "#7A1F2E";
+
   return (
-    <div className="w-full h-full flex flex-col items-center justify-center p-6 text-center">
-      <div className="w-32 h-32 rounded-full border-4 border-[#7A1F2E] flex flex-col items-center justify-center bg-[#F7EDE0] shadow-inner mb-3">
-        <span className="text-xs font-semibold text-[#7A1F2E]">TOFU · MOFU · BOFU</span>
-        <span className="text-lg font-heading text-foreground font-bold">360° Funnel</span>
-      </div>
-      <p className="text-xs font-sans text-muted-foreground">Interactive conversion funnel architecture</p>
-    </div>
+    <points ref={particlesRef}>
+      <bufferGeometry>
+        <bufferAttribute attach="attributes-position" args={[positions, 3]} />
+      </bufferGeometry>
+      <pointsMaterial
+        size={0.08}
+        color={particleColor}
+        transparent
+        opacity={0.9}
+        blending={THREE.AdditiveBlending}
+      />
+    </points>
   );
 }
 
 export default function Funnel3D() {
   const [activeZone, setActiveZone] = useState<number>(0);
-  const [showMore, setShowMore] = useState(false);
 
   const zones = [
     {
@@ -102,77 +170,87 @@ export default function Funnel3D() {
   ];
 
   return (
-    <section className="relative py-[var(--section-space)] text-foreground bg-background">
-      <div className="mx-auto flex w-[var(--container)] flex-col gap-6">
-        {/* Headline & Line */}
-        <div className="flex flex-col gap-3 rounded-2xl border border-border bg-card p-6 md:p-8 shadow-sm">
-          <span className="font-sans text-xs font-semibold text-[#7A1F2E]">
-            Conversion System Architecture
-          </span>
-          <BlurReveal as="h2" words="From stranger to customer." delay={0.05} className="text-[length:var(--text-h2)] font-heading font-medium text-foreground" />
-          <p className="text-[length:var(--text-body)] text-muted-foreground max-w-xl">
+    <section className="relative py-[var(--section-space)] text-foreground">
+      <div className="mx-auto flex w-[var(--container)] flex-col gap-[clamp(1.5rem,3vw,3rem)]">
+        {/* Site Header Pattern */}
+        <div className="flex flex-col gap-4 border border-border bg-[color-mix(in_srgb,var(--background)_85%,transparent)] p-[1.375rem] backdrop-blur-[14px] lg:p-8">
+          <BlurReveal as="p" className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-muted-foreground">
+            04 · Conversion System Architecture
+          </BlurReveal>
+          <BlurReveal as="h2" words="From stranger to customer." delay={0.05} className="max-w-[20ch] text-balance text-[length:var(--text-h1)] font-light" />
+          <BlurReveal as="p" delay={0.15} className="max-w-[24rem] text-balance text-[length:var(--text-body)] leading-[1.45] text-muted-foreground">
             A structured 360° marketing funnel ensuring no drop-offs between initial awareness and final sale.
-          </p>
+          </BlurReveal>
         </div>
 
-        {/* Visual: 3D Funnel */}
-        <div className="rounded-2xl border border-border bg-card p-4 md:p-6 shadow-sm relative overflow-hidden flex flex-col justify-between min-h-[400px]">
-          <div className="w-full h-[320px] md:h-[380px] relative">
-            <Lazy3DCanvas fallback={<FunnelFallback />}>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+          {/* 3D Glass Funnel Interactive View */}
+          <div className="lg:col-span-6 h-[420px] md:h-[500px] border border-border bg-[color-mix(in_srgb,var(--background)_85%,transparent)] p-6 backdrop-blur-[14px] relative overflow-hidden flex flex-col justify-between">
+            <div className="absolute inset-0 pointer-events-none">
               <Canvas camera={{ position: [0, 0, 5.5], fov: 45 }}>
-                <ambientLight intensity={0.9} />
+                <ambientLight intensity={0.8} />
                 <directionalLight position={[5, 8, 5]} intensity={1.5} color="#F4A63A" />
                 <directionalLight position={[-5, -4, -2]} intensity={0.8} color="#7A1F2E" />
                 <FunnelMesh activeZone={activeZone} />
+                <FunnelParticles activeZone={activeZone} />
+                <Sparkles count={40} scale={4} size={2} speed={0.4} color="#F4A63A" />
               </Canvas>
-            </Lazy3DCanvas>
+            </div>
+
+            <div className="relative z-10 flex justify-between items-start">
+              <span className="inline-block px-3 py-1 bg-[#7A1F2E]/80 border border-[#F4A63A]/40 text-[#F4A63A] font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)]">
+                3D Funnel Visualization
+              </span>
+              <span className="font-mono text-[length:var(--text-label)] text-muted-foreground uppercase">
+                Zone {activeZone + 1} of 3
+              </span>
+            </div>
+
+            <div className="relative z-10 bg-[color-mix(in_srgb,var(--background)_90%,transparent)] p-4 border border-border backdrop-blur-md">
+              <div className="text-[length:var(--text-label)] font-mono uppercase tracking-[var(--label-tracking)] text-[#F4A63A] mb-1">
+                Active Layer: {zones[activeZone].stage}
+              </div>
+              <div className="text-[length:var(--text-body)] font-sans text-foreground">
+                {zones[activeZone].description}
+              </div>
+            </div>
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-border">
-            <span className="font-sans text-xs font-semibold text-[#7A1F2E]">
-              3D Funnel Visualization · Zone {activeZone + 1} of 3
-            </span>
-            <button
-              onClick={() => setShowMore(!showMore)}
-              className="btn-secondary text-xs px-4 py-1.5"
-            >
-              {showMore ? "Less" : "More"}
-            </button>
-          </div>
-        </div>
-
-        {/* Extra Details behind More button */}
-        {showMore && (
-          <div className="flex flex-col gap-3 animate-fadeIn">
+          {/* Interactive Zone Selectors */}
+          <div className="lg:col-span-6 flex flex-col gap-3">
             {zones.map((zone) => {
               const isActive = activeZone === zone.id;
               return (
                 <div
                   key={zone.id}
                   onClick={() => setActiveZone(zone.id)}
-                  className={`cursor-pointer transition-all duration-300 p-6 rounded-xl border ${
+                  className={`cursor-pointer transition-all duration-300 p-6 border ${
                     isActive
-                      ? "bg-card border-[#7A1F2E] shadow-md"
-                      : "bg-card/60 border-border hover:border-border/80"
+                      ? "bg-[color-mix(in_srgb,var(--background)_95%,transparent)] border-[#F4A63A] shadow-lg shadow-[#F4A63A]/10"
+                      : "bg-[color-mix(in_srgb,var(--background)_85%,transparent)] border-border hover:border-border/80"
                   }`}
                 >
                   <div className="flex items-center justify-between mb-2">
-                    <span className={`font-sans text-xs font-semibold ${isActive ? "text-[#7A1F2E]" : "text-muted-foreground"}`}>
+                    <span className={`font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] ${isActive ? "text-[#F4A63A]" : "text-muted-foreground"}`}>
                       {zone.stage}
                     </span>
-                    <span className={`w-2.5 h-2.5 rounded-full ${isActive ? "bg-[#7A1F2E]" : "bg-border"}`} />
+                    <span className={`w-2.5 h-2.5 transition-colors ${isActive ? "bg-[#F4A63A]" : "bg-border"}`} />
                   </div>
-                  <h3 className="text-[length:var(--text-h3)] font-heading font-medium text-foreground mb-2">
+                  <h3 className="text-[length:var(--text-h3)] font-light text-foreground mb-2">
                     {zone.label}
                   </h3>
-                  <p className="text-[length:var(--text-body)] text-muted-foreground mb-4 leading-relaxed">
+                  <p className="text-[length:var(--text-body)] text-muted-foreground mb-4 leading-[1.45]">
                     {zone.description}
                   </p>
                   <div className="flex flex-wrap gap-2">
                     {zone.channels.map((channel, i) => (
                       <span
                         key={i}
-                        className="text-xs font-sans px-3 py-1 rounded-full bg-[#7A1F2E]/10 text-[#7A1F2E] border border-[#7A1F2E]/20"
+                        className={`text-[length:var(--text-label)] font-mono px-2.5 py-1 transition-colors ${
+                          isActive
+                            ? "bg-[#7A1F2E]/50 text-[#F4A63A] border border-[#7A1F2E]"
+                            : "bg-muted text-muted-foreground border border-border"
+                        }`}
                       >
                         {channel}
                       </span>
@@ -182,7 +260,7 @@ export default function Funnel3D() {
               );
             })}
           </div>
-        )}
+        </div>
       </div>
     </section>
   );

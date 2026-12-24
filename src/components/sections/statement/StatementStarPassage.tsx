@@ -11,16 +11,11 @@ type StatementStarPassageProps = {
   className?: string;
 };
 
-const StatementStarPassage = ({
-  label = "Full-Funnel System",
-  title = "Transforming consumer insights into scalable brand performance.",
-  ariaLabel,
-  className,
-}: StatementStarPassageProps) => (
-  <section data-drift="none" aria-label={ariaLabel ?? title} className={cn("relative flex items-center py-[var(--section-space)] bg-background text-foreground", className)}>
-    <div className="mx-auto flex w-[var(--container)] flex-col gap-4 rounded-2xl border border-border bg-card p-6 md:p-10 shadow-sm lg:flex-row lg:items-center lg:justify-between">
-      {label && <span className="font-sans text-xs font-semibold text-[#7A1F2E]">{label}</span>}
-      <BlurReveal as="h2" delay={0.1} className="max-w-[24ch] text-balance text-[length:var(--text-h2)] font-heading font-medium text-foreground lg:text-right">
+const StatementStarPassage = ({ label = "In transit", title = "Between one shape and the next, everything is in motion", ariaLabel, className }: StatementStarPassageProps) => (
+  <section data-drift="stars" aria-label={ariaLabel ?? title} className={cn("relative flex min-h-[90svh] items-end py-[var(--section-space)]", className)}>
+    <div className="mx-auto flex w-[var(--container)] flex-col gap-4 border border-border bg-[color-mix(in_srgb,var(--background)_85%,transparent)] p-[1.375rem] backdrop-blur-[14px] lg:flex-row lg:items-end lg:justify-between lg:p-8">
+      {label && <p className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-muted-foreground">{label}</p>}
+      <BlurReveal as="h2" delay={0.1} className="max-w-[18ch] text-balance text-[length:var(--text-h2)] lg:text-right">
         {title}
       </BlurReveal>
     </div>

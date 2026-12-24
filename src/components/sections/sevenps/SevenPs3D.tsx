@@ -2,7 +2,6 @@ import { useState, useRef } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 import BlurReveal from "@/components/kit/BlurReveal";
-import Lazy3DCanvas from "@/components/ui/Lazy3DCanvas";
 
 interface PillarData {
   id: number;
@@ -47,13 +46,16 @@ function PillarsScene({ activePillar }: { activePillar: number }) {
               <cylinderGeometry args={[0.25, 0.3, h, 24]} />
               <meshStandardMaterial
                 color={isActive ? "#F4A63A" : "#7A1F2E"}
-                metalness={0.2}
-                roughness={0.3}
+                metalness={0.4}
+                roughness={0.2}
+                emissive={isActive ? "#F4A63A" : "#3A1017"}
+                emissiveIntensity={isActive ? 0.7 : 0.2}
               />
             </mesh>
+            {/* Glowing Cap */}
             <mesh position={[0, h / 2 + 0.05, 0]}>
               <cylinderGeometry args={[0.28, 0.28, 0.1, 24]} />
-              <meshBasicMaterial color={isActive ? "#7A1F2E" : "#F4A63A"} />
+              <meshBasicMaterial color={isActive ? "#FFFFFF" : "#F4A63A"} />
             </mesh>
           </group>
         );
@@ -62,108 +64,95 @@ function PillarsScene({ activePillar }: { activePillar: number }) {
   );
 }
 
-function SevenPsFallback() {
-  return (
-    <div className="w-full h-full flex flex-col items-center justify-center p-6 text-center">
-      <div className="flex gap-2 mb-3">
-        {PILLARS.map((p, i) => (
-          <div key={i} className="w-4 h-16 bg-[#7A1F2E] rounded-t-sm flex items-end justify-center pb-1 text-[9px] text-white font-bold">
-            P{i + 1}
-          </div>
-        ))}
-      </div>
-      <p className="text-xs font-sans text-muted-foreground">The 7Ps Marketing Mix pillars</p>
-    </div>
-  );
-}
-
 export default function SevenPs3D() {
   const [activePillar, setActivePillar] = useState<number>(0);
-  const [showMore, setShowMore] = useState(false);
 
   return (
-    <section className="relative py-[var(--section-space)] text-foreground bg-background">
-      <div className="mx-auto flex w-[var(--container)] flex-col gap-6">
-        {/* Headline & Line */}
-        <div className="flex flex-col gap-3 rounded-2xl border border-border bg-card p-6 md:p-8 shadow-sm">
+    <section className="relative py-[var(--section-space)] text-foreground">
+      <div className="mx-auto flex w-[var(--container)] flex-col gap-[clamp(1.5rem,3vw,3rem)]">
+        {/* Site Header Pattern */}
+        <div className="flex flex-col gap-4 border border-border bg-[color-mix(in_srgb,var(--background)_85%,transparent)] p-[1.375rem] backdrop-blur-[14px] lg:p-8">
           <div className="flex flex-wrap items-center justify-between gap-4">
-            <span className="font-sans text-xs font-semibold text-[#7A1F2E]">
-              Marketing Mix Framework
-            </span>
-            <span className="bg-[#7A1F2E]/10 border border-[#7A1F2E]/30 px-3 py-1 font-sans text-xs font-semibold text-[#7A1F2E] rounded-full">
-              Where I used it: The 7Ps Marketing Mix (Cavora Case)
+            <BlurReveal as="p" className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-muted-foreground">
+              06 · Marketing Mix Framework
+            </BlurReveal>
+            <span className="bg-[#7A1F2E]/40 border border-[#7A1F2E] px-3 py-1 font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-[#F4A63A]">
+              Framework lens: The 7Ps Marketing Mix (Cavora Case)
             </span>
           </div>
-          <BlurReveal as="h2" words="Seven levers, one system." delay={0.05} className="text-[length:var(--text-h2)] font-heading font-medium text-foreground" />
-          <p className="text-[length:var(--text-body)] text-muted-foreground max-w-xl">
-            A complete 360° marketing framework aligning product, pricing, placement, promotion, people, process, and physical proof.
-          </p>
+          <BlurReveal as="h2" words="Seven levers, one system." delay={0.05} className="max-w-[20ch] text-balance text-[length:var(--text-h1)] font-light" />
         </div>
 
-        {/* Visual: 3D Pillar Stage */}
-        <div className="rounded-2xl border border-border bg-card p-4 md:p-6 shadow-sm relative overflow-hidden flex flex-col justify-between min-h-[380px]">
-          <div className="w-full h-[300px] md:h-[360px] relative">
-            <Lazy3DCanvas fallback={<SevenPsFallback />}>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+          {/* 3D Pillar Stage */}
+          <div className="lg:col-span-6 h-[420px] md:h-[500px] border border-border bg-[color-mix(in_srgb,var(--background)_85%,transparent)] p-6 backdrop-blur-[14px] relative overflow-hidden flex flex-col justify-between">
+            <div className="absolute inset-0 pointer-events-none">
               <Canvas camera={{ position: [0, 2.5, 6], fov: 45 }}>
-                <ambientLight intensity={0.9} />
-                <directionalLight position={[5, 8, 5]} intensity={1.5} color="#F4A63A" />
+                <ambientLight intensity={0.7} />
+                <pointLight position={[5, 8, 5]} intensity={1.5} color="#F4A63A" />
                 <directionalLight position={[-5, -2, -5]} intensity={0.8} color="#7A1F2E" />
                 <PillarsScene activePillar={activePillar} />
               </Canvas>
-            </Lazy3DCanvas>
+            </div>
+
+            <div className="relative z-10 flex justify-between items-center">
+              <span className="text-[length:var(--text-label)] font-mono text-[#F4A63A] bg-[#7A1F2E]/40 px-3 py-1 border border-[#7A1F2E] uppercase tracking-[var(--label-tracking)]">
+                Pillar {activePillar + 1} of 7 · {PILLARS[activePillar].p}
+              </span>
+            </div>
+
+            <div className="relative z-10 bg-[color-mix(in_srgb,var(--background)_90%,transparent)] p-4 border border-border backdrop-blur-md">
+              <div className="text-[length:var(--text-label)] font-mono uppercase tracking-[var(--label-tracking)] text-[#F4A63A] mb-1">
+                Cavora Brand Story Line:
+              </div>
+              <div className="text-[length:var(--text-h3)] font-light text-foreground mb-1">
+                "{PILLARS[activePillar].cavoraLine}"
+              </div>
+              <p className="text-[length:var(--text-small)] font-sans text-muted-foreground">
+                {PILLARS[activePillar].detail}
+              </p>
+            </div>
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-border">
-            <span className="font-sans text-xs font-semibold text-[#7A1F2E]">
-              Pillar {activePillar + 1} of 7 · {PILLARS[activePillar].p}
-            </span>
-            <button
-              onClick={() => setShowMore(!showMore)}
-              className="btn-secondary text-xs px-4 py-1.5"
-            >
-              {showMore ? "Less" : "More"}
-            </button>
-          </div>
-        </div>
-
-        {/* Extra Detail behind More button */}
-        {showMore && (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-3 animate-fadeIn">
+          {/* Interactive List of 7 Pillars */}
+          <div className="lg:col-span-6 flex flex-col gap-2">
             {PILLARS.map((p, idx) => {
               const isActive = activePillar === idx;
               return (
                 <div
                   key={p.id}
                   onClick={() => setActivePillar(idx)}
-                  className={`cursor-pointer transition-all duration-300 p-4 rounded-xl border flex items-start gap-3 ${
+                  className={`cursor-pointer transition-all duration-300 p-3.5 border flex items-center justify-between ${
                     isActive
-                      ? "bg-card border-[#7A1F2E] shadow-sm"
-                      : "bg-card/60 border-border hover:border-border/80"
+                      ? "bg-[color-mix(in_srgb,var(--background)_95%,transparent)] border-[#F4A63A] shadow-md shadow-[#F4A63A]/10 translate-x-1"
+                      : "bg-[color-mix(in_srgb,var(--background)_85%,transparent)] border-border hover:border-border/80"
                   }`}
                 >
-                  <span
-                    className={`w-8 h-8 rounded-lg flex items-center justify-center font-sans text-xs font-bold shrink-0 ${
-                      isActive ? "bg-[#7A1F2E] text-white" : "bg-muted text-muted-foreground"
-                    }`}
-                  >
-                    P{idx + 1}
-                  </span>
-                  <div>
-                    <div className="font-heading text-sm font-medium text-foreground mb-1">
-                      {p.p}
+                  <div className="flex items-center gap-3">
+                    <span
+                      className={`w-7 h-7 flex items-center justify-center font-mono text-[length:var(--text-label)] font-bold ${
+                        isActive ? "bg-[#F4A63A] text-background" : "bg-muted text-muted-foreground"
+                      }`}
+                    >
+                      P{idx + 1}
+                    </span>
+                    <div>
+                      <div className={`text-[length:var(--text-body)] font-medium font-sans ${isActive ? "text-[#F4A63A]" : "text-foreground"}`}>
+                        {p.p}
+                      </div>
+                      <div className="text-[length:var(--text-small)] font-sans text-muted-foreground line-clamp-1">
+                        {p.cavoraLine}
+                      </div>
                     </div>
-                    <div className="font-sans text-xs text-[#7A1F2E] font-medium mb-1">
-                      {p.cavoraLine}
-                    </div>
-                    <p className="font-sans text-xs text-muted-foreground leading-relaxed">
-                      {p.detail}
-                    </p>
                   </div>
+                  <span className={`text-[length:var(--text-label)] font-mono px-2 py-1 uppercase tracking-[var(--label-tracking)] ${isActive ? "bg-[#7A1F2E] text-[#F4A63A]" : "text-muted-foreground"}`}>
+                    {isActive ? "Active" : "Select"}
+                  </span>
                 </div>
               );
             })}
           </div>
-        )}
+        </div>
       </div>
     </section>
   );
