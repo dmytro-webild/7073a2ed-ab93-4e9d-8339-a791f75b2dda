@@ -29,7 +29,7 @@ export default function NavbarDrift({
 
   return (
     <header className={`fixed left-1/2 top-3.5 z-50 w-[min(41.25rem,100%-2*var(--gutter))] -translate-x-1/2 ${className ?? ""}`}>
-      <div ref={panelRef} className="relative border border-border bg-[color-mix(in_srgb,var(--background)_72%,transparent)] text-foreground backdrop-blur-[14px]">
+      <div ref={panelRef} className="relative border border-border bg-[#F7EDE0] text-foreground shadow-lg rounded-2xl overflow-hidden">
         <div className="flex h-[2.875rem] items-center justify-between gap-4 py-[7px] pl-4 pr-[7px]">
           <a href="#home" className="flex items-center gap-2.5 text-[length:var(--text-body)]">
             {logoSrc ? (
@@ -77,7 +77,7 @@ export default function NavbarDrift({
             </button>
           </div>
         </div>
-        <div className={`grid transition-[grid-template-rows] duration-500 ease-[var(--ease-out)] lg:absolute lg:right-[-1px] lg:top-full lg:mt-[7px] lg:w-[22rem] lg:bg-background min-[94.5rem]:hidden ${open ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`} inert={!open}>
+        <div className={`grid transition-[grid-template-rows] duration-500 ease-[var(--ease-out)] bg-[#F7EDE0] lg:absolute lg:right-[-1px] lg:top-full lg:mt-[7px] lg:w-[22rem] lg:bg-[#F7EDE0] min-[94.5rem]:hidden ${open ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`} inert={!open}>
           <div className="overflow-hidden">
             <nav aria-label="Mobile" className="flex flex-col border-t border-border px-4 pb-4 pt-2 lg:border">
               {navItems.map((item) => (

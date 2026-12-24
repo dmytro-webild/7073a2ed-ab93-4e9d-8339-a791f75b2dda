@@ -2,11 +2,11 @@ import { useRef, useState, useMemo } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 import BlurReveal from "@/components/kit/BlurReveal";
+import Lazy3DCanvas from "@/components/ui/Lazy3DCanvas";
 
 function CubeGrid({ highlightedIndex }: { highlightedIndex: number }) {
   const groupRef = useRef<THREE.Group>(null);
 
-  // Generate positions for 30 cubes in a 6x5 grid
   const cubes = useMemo(() => {
     const list = [];
     const cols = 6;
@@ -88,117 +88,112 @@ function SingleCube({
     <mesh ref={meshRef}>
       <boxGeometry args={[0.8, 0.8, 0.8]} />
       <meshStandardMaterial
-        color={isSelected ? "#9333EA" : "#2A2928"}
-        metalness={isSelected ? 0.3 : 0.8}
-        roughness={isSelected ? 0.2 : 0.6}
-        emissive={isSelected ? "#A855F7" : "#000000"}
-        emissiveIntensity={isSelected ? 0.8 : 0}
+        color={isSelected ? "#7A1F2E" : "#D1C7B8"}
+        metalness={0.2}
+        roughness={0.4}
       />
     </mesh>
   );
 }
 
+function PurpleCowFallback() {
+  return (
+    <div className="w-full h-full flex flex-col items-center justify-center p-6 text-center">
+      <div className="w-24 h-24 rounded-2xl bg-[#7A1F2E] flex items-center justify-center text-white text-3xl font-heading font-bold mb-3 shadow-md">
+        30:1
+      </div>
+      <p className="text-xs font-sans text-muted-foreground">Remarkable visual anomaly matrix</p>
+    </div>
+  );
+}
+
 export default function PurpleCow3D() {
   const [highlightedCube, setHighlightedCube] = useState<number>(14);
+  const [showMore, setShowMore] = useState(false);
 
   return (
-    <section className="relative py-[var(--section-space)] text-foreground">
-      <div className="mx-auto flex w-[var(--container)] flex-col gap-[clamp(1.5rem,3vw,3rem)]">
-        {/* Site Header Pattern */}
-        <div className="flex flex-col gap-4 border border-border bg-[color-mix(in_srgb,var(--background)_85%,transparent)] p-[1.375rem] backdrop-blur-[14px] lg:p-8">
+    <section className="relative py-[var(--section-space)] text-foreground bg-background">
+      <div className="mx-auto flex w-[var(--container)] flex-col gap-6">
+        {/* Headline & Subline */}
+        <div className="flex flex-col gap-3 rounded-2xl border border-border bg-card p-6 md:p-8 shadow-sm">
           <div className="flex flex-wrap items-center justify-between gap-4">
-            <BlurReveal as="p" className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-muted-foreground">
-              05 · Seth Godin's Positioning Framework
-            </BlurReveal>
-            <span className="bg-[#7A1F2E]/40 border border-[#7A1F2E] px-3 py-1 font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-[#F4A63A]">
-              Framework lens: Purple Cow (Seth Godin)
+            <span className="font-sans text-xs font-semibold text-[#7A1F2E]">
+              Positioning Strategy
+            </span>
+            <span className="bg-[#7A1F2E]/10 border border-[#7A1F2E]/30 px-3 py-1 font-sans text-xs font-semibold text-[#7A1F2E] rounded-full">
+              Where I used it: Purple Cow (Seth Godin)
             </span>
           </div>
-          <BlurReveal as="h2" words="Be the one they can't ignore." delay={0.05} className="max-w-[20ch] text-balance text-[length:var(--text-h1)] font-light" />
+          <BlurReveal as="h2" words="Be the one they can't ignore." delay={0.05} className="text-[length:var(--text-h2)] font-heading font-medium text-foreground" />
+          <p className="text-[length:var(--text-body)] text-muted-foreground max-w-xl">
+            In a crowded marketplace filled with identical offerings, the Purple Cow strategy creates an undeniable visual anomaly.
+          </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-          {/* 3D Field of Cubes */}
-          <div className="lg:col-span-7 h-[400px] md:h-[480px] border border-border bg-[color-mix(in_srgb,var(--background)_85%,transparent)] p-6 backdrop-blur-[14px] relative overflow-hidden flex flex-col justify-between">
-            <div className="absolute inset-0 pointer-events-none">
+        {/* Visual: 3D Grid */}
+        <div className="rounded-2xl border border-border bg-card p-4 md:p-6 shadow-sm relative overflow-hidden flex flex-col justify-between min-h-[380px]">
+          <div className="w-full h-[300px] md:h-[350px] relative">
+            <Lazy3DCanvas fallback={<PurpleCowFallback />}>
               <Canvas camera={{ position: [0, 5, 7], fov: 45 }}>
-                <ambientLight intensity={0.6} />
-                <pointLight position={[5, 10, 5]} intensity={1.8} color="#A855F7" />
-                <directionalLight position={[-5, 5, -5]} intensity={1.0} color="#F4A63A" />
+                <ambientLight intensity={0.9} />
+                <directionalLight position={[5, 10, 5]} intensity={1.5} color="#F4A63A" />
+                <directionalLight position={[-5, 5, -5]} intensity={0.8} color="#7A1F2E" />
                 <CubeGrid highlightedIndex={highlightedCube} />
               </Canvas>
-            </div>
-
-            <div className="relative z-10 flex justify-between items-center">
-              <span className="text-[length:var(--text-label)] font-mono text-[#A855F7] bg-[#9333EA]/20 px-3 py-1 border border-[#9333EA]/40 uppercase tracking-[var(--label-tracking)]">
-                30 Cubes Field · Disruption Matrix
-              </span>
-              <button
-                onClick={() => setHighlightedCube((prev) => (prev + 1) % 30)}
-                className="text-[length:var(--text-label)] font-mono bg-muted hover:bg-muted/80 text-foreground px-3 py-1.5 border border-border transition-colors uppercase tracking-[var(--label-tracking)] cursor-pointer"
-              >
-                Trigger Disruption ↺
-              </button>
-            </div>
-
-            <div className="relative z-10 bg-[color-mix(in_srgb,var(--background)_90%,transparent)] p-4 border border-border backdrop-blur-md flex items-center justify-between">
-              <div>
-                <span className="text-[length:var(--text-label)] font-mono uppercase tracking-[var(--label-tracking)] text-[#A855F7] block">
-                  Case Highlight
-                </span>
-                <span className="text-[length:var(--text-body)] font-sans font-medium text-foreground">
-                  Phoenix Citadel Giant Shopping Bags Installation
-                </span>
-              </div>
-              <span className="text-[length:var(--text-label)] font-mono text-[#F4A63A] border border-[#F4A63A]/40 px-2.5 py-1 uppercase tracking-[var(--label-tracking)]">
-                Retail Disruption
-              </span>
-            </div>
+            </Lazy3DCanvas>
           </div>
 
-          {/* Description & Strategy breakdown */}
-          <div className="lg:col-span-5 flex flex-col gap-4 justify-between">
-            <div className="kit-card p-6 border border-border bg-[color-mix(in_srgb,var(--background)_85%,transparent)] backdrop-blur-[14px]">
-              <h3 className="text-[length:var(--text-h3)] font-light text-foreground mb-3 flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-[#9333EA]" />
-                Remarkable vs. Invisible
+          <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-border">
+            <button
+              onClick={() => setHighlightedCube((prev) => (prev + 1) % 30)}
+              className="btn-primary text-xs px-4 py-1.5 cursor-pointer"
+            >
+              See it in action ↺
+            </button>
+            <button
+              onClick={() => setShowMore(!showMore)}
+              className="btn-secondary text-xs px-4 py-1.5"
+            >
+              {showMore ? "Less" : "More"}
+            </button>
+          </div>
+        </div>
+
+        {/* Extra Detail behind More button */}
+        {showMore && (
+          <div className="p-6 rounded-2xl border border-border bg-card shadow-sm flex flex-col gap-4 animate-fadeIn">
+            <div className="border-b border-border pb-4">
+              <span className="font-sans text-xs font-semibold text-[#7A1F2E] block mb-1">
+                The work
+              </span>
+              <h3 className="text-[length:var(--text-h3)] font-heading font-medium text-foreground mb-2">
+                Phoenix Citadel Giant Shopping Bags Installation
               </h3>
-              <p className="text-[length:var(--text-body)] text-muted-foreground leading-[1.45] mb-4">
-                In a crowded marketplace filled with 29 identical offerings, standard marketing becomes invisible noise. The Purple Cow strategy creates an undeniable visual anomaly that demands consumer attention.
+              <p className="text-[length:var(--text-body)] text-muted-foreground leading-relaxed">
+                Transformed high-footfall mall corridors into immersive photo moments by scaling ordinary retail shopping bags to giant 3D installations, driving organic social sharing and high recall.
               </p>
-              <div className="p-4 bg-background border border-border">
-                <div className="text-[length:var(--text-label)] font-mono text-[#F4A63A] uppercase tracking-[var(--label-tracking)] mb-1">
-                  Execution Spotlight
-                </div>
-                <div className="text-[length:var(--text-body)] font-sans text-foreground font-medium mb-1">
-                  Phoenix Citadel Giant Bags
-                </div>
-                <p className="text-[length:var(--text-small)] font-sans text-muted-foreground leading-[1.45]">
-                  Transformed high-footfall mall corridors into immersive photo moments by scaling ordinary retail shopping bags to giant 3D installations, driving organic social sharing and high recall.
-                </p>
-              </div>
             </div>
 
             <div className="grid grid-cols-2 gap-4">
-              <div className="p-4 border border-border bg-[color-mix(in_srgb,var(--background)_85%,transparent)] backdrop-blur-[14px]">
-                <div className="font-mono text-xl font-bold text-[#F4A63A] mb-1">
+              <div className="p-4 rounded-xl border border-border bg-[#F7EDE0]">
+                <div className="font-heading text-xl font-bold text-[#7A1F2E] mb-1">
                   100%
                 </div>
-                <div className="text-[length:var(--text-label)] font-sans text-muted-foreground">
+                <div className="text-xs font-sans text-muted-foreground">
                   Visual contrast in retail space
                 </div>
               </div>
-              <div className="p-4 border border-border bg-[color-mix(in_srgb,var(--background)_85%,transparent)] backdrop-blur-[14px]">
-                <div className="font-mono text-xl font-bold text-[#A855F7] mb-1">
+              <div className="p-4 rounded-xl border border-border bg-[#F7EDE0]">
+                <div className="font-heading text-xl font-bold text-[#7A1F2E] mb-1">
                   High Footfall
                 </div>
-                <div className="text-[length:var(--text-label)] font-sans text-muted-foreground">
+                <div className="text-xs font-sans text-muted-foreground">
                   Organic mall visitor engagement
                 </div>
               </div>
             </div>
           </div>
-        </div>
+        )}
       </div>
     </section>
   );

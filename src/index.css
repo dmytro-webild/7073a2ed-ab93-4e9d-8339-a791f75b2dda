@@ -1,5 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600;700&family=Inter+Tight:wght@400;500;600;700&display=swap");
-@import url("https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Inter:wght@300;400;500;600;700&display=swap");
 @import "tailwindcss";
 @import "./styles/animations.css";
 @import "./styles/masks.css";
@@ -10,70 +9,71 @@
 
 /* webild:theme-ai */
 :root {
-  --primary-cta: #f4a63a;
-  --primary-cta-text: #0a0a0a;
-  --secondary-cta: #191918;
-  --secondary-cta-text: #f7ede0;
-  --background-accent: #f4a63a;
+  --primary-cta: #7a1f2e;
+  --primary-cta-text: #ffffff;
+  --secondary-cta: #ffffff;
+  --secondary-cta-text: #0a0a0a;
+  --background-accent: #7a1f2e;
 
-  --background: #0a0a0a;
-  --foreground: #f7ede0;
-  --card: #fef3e6;
-  --card-foreground: var(--foreground);
-  --popover: var(--card);
-  --popover-foreground: var(--foreground);
-  --primary: var(--primary-cta);
-  --primary-foreground: var(--primary-cta-text);
-  --secondary: var(--secondary-cta);
-  --secondary-foreground: var(--secondary-cta-text);
-  --muted: #1c1c1b;
-  --muted-foreground: #a7a098;
-  --accent: var(--background-accent);
-  --accent-foreground: #0a0a0a;
-  --deep: #000000;
+  --background: #f7ede0;
+  --foreground: #0a0a0a;
+  --card: #ffffff;
+  --card-foreground: #0a0a0a;
+  --popover: #ffffff;
+  --popover-foreground: #0a0a0a;
+  --primary: #7a1f2e;
+  --primary-foreground: #ffffff;
+  --secondary: #ffffff;
+  --secondary-foreground: #0a0a0a;
+  --muted: #eae3d9;
+  --muted-foreground: #555555;
+  --accent: #7a1f2e;
+  --accent-foreground: #ffffff;
+  --saffron: #f4a63a;
+  --deep: #0a0a0a;
   --deep-foreground: #f7ede0;
   --destructive: #ff6b6b;
   --destructive-foreground: #020405;
-  --border: #32312f;
-  --input: #32312f;
-  --ring: var(--primary-cta);
+  --border: #e2d7c7;
+  --input: #ffffff;
+  --ring: #7a1f2e;
 
-  --particle-a: #f5ab47;
-  --particle-b: #d25300;
-  --particle-c: #f79000;
-  --particle-d: #cf6000;
-  --aurora-1: #6f4f28;
-  --aurora-2: #986e39;
-  --aurora-3: #602800;
+  --particle-a: #7a1f2e;
+  --particle-b: #f4a63a;
+  --particle-c: #a84252;
+  --particle-d: #d4831d;
+  --aurora-1: #f3e0cc;
+  --aurora-2: #ebd8c2;
+  --aurora-3: #f5e7d6;
 
-  --font-heading: "Unbounded", "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --font-body: "Inter Tight", "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --font-label: "Geist Mono", ui-monospace, Menlo, monospace;
-  --heading-weight: 300;
-  --heading-tracking: -0.035em;
-  --heading-leading: 0.98;
+  --font-heading: "Playfair Display", Georgia, serif;
+  --font-body: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-label: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --heading-weight: 500;
+  --heading-tracking: -0.02em;
+  --heading-leading: 1.1;
   --text-display: clamp(2.875rem, 1.6rem + 4.2vw, 5.5rem);
-  --text-h1: clamp(2.5rem, 1.5rem + 3.4vw, 4.625rem);
-  --text-h2: clamp(2.125rem, 1.5rem + 2vw, 3.375rem);
-  --text-h3: clamp(1.625rem, 1.3rem + 0.9vw, 2.25rem);
+  --text-h1: clamp(2.375rem, 1.5rem + 3vw, 4.25rem);
+  --text-h2: clamp(1.875rem, 1.4rem + 1.8vw, 3rem);
+  --text-h3: clamp(1.375rem, 1.2rem + 0.8vw, 2rem);
   --text-body-lg: clamp(1rem, 0.95rem + 0.2vw, 1.125rem);
   --text-body: 0.9375rem;
   --text-small: 0.875rem;
   --text-label: 0.8125rem;
-  --label-tracking: 0.02em;
-  --label-case: uppercase;
+  --label-tracking: 0.01em;
+  --label-case: none;
 
   --gutter: clamp(1.125rem, 0.4rem + 2.2vw, 2.125rem);
   --max-w: 1280px;
   --container: min(100% - 2 * var(--gutter), var(--max-w));
-  --section-space: clamp(5rem, 3.6rem + 4.4vw, 9rem);
+  --section-space: clamp(4rem, 3rem + 4vw, 7.5rem);
   --gap: clamp(1.25rem, 0.9rem + 1.2vw, 2.5rem);
   --grid-columns: 12;
 
-  --radius: 0rem;
-  --radius-card: 0rem;
-  --radius-button: 0rem;
-  --radius-image: 0rem;
+  --radius: 0.75rem;
+  --radius-card: 1rem;
+  --radius-button: 9999px;
+  --radius-image: 0.75rem;
 
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
@@ -81,7 +81,6 @@
   --dur-base: 0.6s;
   --dur-slow: 1s;
   --reveal-distance: 1.375rem;
-
 }
 
 @theme inline {
@@ -108,12 +107,12 @@
   --color-ring: var(--ring);
 
   --font-sans: var(--font-body);
-  --font-mono: var(--font-label);
+  --font-mono: var(--font-body);
 
   --radius-sm: var(--radius);
-  --radius-md: var(--radius);
-  --radius-lg: var(--radius);
-  --radius-xl: var(--radius);
+  --radius-md: var(--radius-card);
+  --radius-lg: var(--radius-card);
+  --radius-xl: var(--radius-card);
 }
 
 @layer base {
@@ -127,22 +126,22 @@
   }
 
   ::selection {
-    background: var(--accent);
-    color: var(--accent-foreground);
+    background: #7a1f2e;
+    color: #ffffff;
   }
 
   body {
     margin: 0;
     background-color: var(--background);
     color: var(--foreground);
-    font-family: "Inter Tight", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
     font-weight: 400;
     -webkit-font-smoothing: antialiased;
     min-height: 100vh;
   }
 
   h1, h2, h3, h4, h5, h6 {
-    font-family: "Unbounded", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-family: "Playfair Display", Georgia, serif;
     font-weight: var(--heading-weight);
     letter-spacing: var(--heading-tracking);
     line-height: var(--heading-leading);
@@ -172,26 +171,27 @@
   }
 
   .btn-primary {
-    background: #ffffff;
-    color: var(--primary-foreground);
+    background: #7a1f2e;
+    color: #ffffff;
   }
 
   .btn-primary:hover,
   .btn-primary:focus-visible {
-    background: #dcdcdc;
+    background: #621824;
+    color: #ffffff;
     outline: none;
   }
 
   .btn-secondary {
-    background: transparent;
-    color: #ffffff;
-    box-shadow: inset 0 0 0 1px #ffffff;
+    background: #ffffff;
+    color: #0a0a0a;
+    box-shadow: inset 0 0 0 1.5px #0a0a0a;
   }
 
   .btn-secondary:hover,
   .btn-secondary:focus-visible {
-    background: #ffffff;
-    color: var(--primary-foreground);
+    background: #f7ede0;
+    color: #0a0a0a;
     outline: none;
   }
 
