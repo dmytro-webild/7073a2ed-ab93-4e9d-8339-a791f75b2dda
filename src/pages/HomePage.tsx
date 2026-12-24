@@ -1,5 +1,6 @@
 import { useState } from "react";
 import HeroDrift from "@/components/sections/hero/HeroDrift";
+import PortraitCard from "@/components/sections/about/PortraitCard";
 import ServicesTiltCards from "@/components/sections/features/ServicesTiltCards";
 import StatementStarPassage from "@/components/sections/statement/StatementStarPassage";
 import Funnel3D from "@/components/sections/funnel/Funnel3D";
@@ -45,6 +46,11 @@ export default function HomePage() {
           }}
           introDelay={hasSeenSplash ? 0 : 1.8}
         />
+      </div>
+
+      {/* PORTRAIT */}
+      <div id="portrait" data-webild-section="PortraitCard" data-webild-section-id="PortraitCard-1" data-section="portrait">
+        <PortraitCard />
       </div>
 
       {/* 2. THE 360° WHEEL */}
