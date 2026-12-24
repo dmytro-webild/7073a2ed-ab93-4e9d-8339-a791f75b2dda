@@ -9,7 +9,6 @@ interface ProjectCard {
   category: string;
   frameworkLens: string;
   description: string;
-  status?: string;
   imageSrc: string;
   imageAlt: string;
 }
@@ -23,7 +22,7 @@ const PROJECTS: ProjectCard[] = [
     frameworkLens: "AIDA + Fogg Behavior Model",
     description: "Designed a 360° virtual exhibition platform connecting print media readers directly to interactive brand booths via missed call SMS triggers.",
     imageSrc: "https://img.b2bpic.net/free-photo/female-architect-using-virtual-reality-goggles-empty-apartment-real-estate-agent-talking-with-client-background_482257-29447.jpg",
-    imageAlt: "Female architect using virtual reality goggles in empty apartment and real estate agent talking with client in the backg",
+    imageAlt: "Female architect using virtual reality goggles in empty apartment and real estate agent talking with client in the background",
   },
   {
     id: "moira-sariya",
@@ -75,129 +74,105 @@ const PROJECTS: ProjectCard[] = [
     imageSrc: "https://img.b2bpic.net/free-photo/medium-shot-woman-working_23-2148902524.jpg",
     imageAlt: "Medium shot woman working",
   },
-  {
-    id: "bob",
-    title: "Bank of Baroda T-Shirts & Apparel",
-    dateOrScope: "Nationwide Campaign Merchandise",
-    category: "Touchpoint Branding",
-    frameworkLens: "Physical Touchpoint Branding",
-    description: "Produced high-quality branded event merchandise for staff and customer touchpoints across regional branches during nationwide campaigns.",
-    imageSrc: "https://img.b2bpic.net/free-photo/young-coworkers-standing-near-desk_273609-11387.jpg",
-    imageAlt: "Young coworkers standing near desk",
-  },
-  {
-    id: "cavora",
-    title: "Cavora D2C Brand System",
-    dateOrScope: "Full Launch & E-Commerce",
-    category: "Full Funnel Brand Launch",
-    frameworkLens: "The 7Ps Marketing Mix",
-    description: "Orchestrated end-to-end strategy, Shopify e-commerce build, performance ad creatives, and tactile packaging unboxing experience.",
-    imageSrc: "https://img.b2bpic.net/free-photo/close-up-nail-polish-floating-water_23-2150963111.jpg",
-    imageAlt: "Close up on nail polish floating on water",
-  },
 ];
 
 export default function WorkStallCards3D() {
   const [selectedIdx, setSelectedIdx] = useState<number>(0);
+  const [showMore, setShowMore] = useState(false);
 
   return (
-    <section className="relative py-[var(--section-space)] text-foreground">
-      <div className="mx-auto flex w-[var(--container)] flex-col gap-[clamp(1.5rem,3vw,3rem)]">
-        {/* Site Header Pattern */}
-        <div className="flex flex-col gap-4 border border-border bg-[color-mix(in_srgb,var(--background)_85%,transparent)] p-[1.375rem] backdrop-blur-[14px] lg:p-8">
-          <BlurReveal as="p" className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-muted-foreground">
-            09 · Case Studies & Portfolio
-          </BlurReveal>
-          <BlurReveal as="h2" words="Where the ideas became real." delay={0.05} className="max-w-[20ch] text-balance text-[length:var(--text-h1)] font-light" />
-          <BlurReveal as="p" delay={0.15} className="max-w-[24rem] text-balance text-[length:var(--text-body)] leading-[1.45] text-muted-foreground">
+    <section className="relative py-[var(--section-space)] text-foreground bg-background">
+      <div className="mx-auto flex w-[var(--container)] flex-col gap-6">
+        {/* Headline & Line */}
+        <div className="flex flex-col gap-3 rounded-2xl border border-border bg-card p-6 md:p-8 shadow-sm">
+          <span className="font-sans text-xs font-semibold text-[#7A1F2E]">
+            The work
+          </span>
+          <BlurReveal as="h2" words="Where the ideas became real." delay={0.05} className="text-[length:var(--text-h2)] font-heading font-medium text-foreground" />
+          <p className="text-[length:var(--text-body)] text-muted-foreground max-w-xl">
             Every project is grounded in a specific strategic framework to deliver measurable business impact.
-          </BlurReveal>
+          </p>
         </div>
 
-        {/* Interactive 3D Card Stack Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-          {/* Main Focused Card Display */}
-          <div className="lg:col-span-7 border border-border bg-[color-mix(in_srgb,var(--background)_85%,transparent)] p-6 backdrop-blur-[14px] flex flex-col justify-between relative overflow-hidden group">
-            <div className="relative h-64 md:h-80 w-full overflow-hidden mb-6 border border-border bg-background">
-              <Media
-                src={PROJECTS[selectedIdx].imageSrc}
-                alt={PROJECTS[selectedIdx].imageAlt}
-                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent opacity-80" />
-              <div className="absolute top-4 left-4 flex gap-2">
-                <span className="text-[length:var(--text-label)] font-mono px-3 py-1 bg-[#7A1F2E] text-[#F4A63A] border border-[#7A1F2E] uppercase tracking-[var(--label-tracking)]">
-                  {PROJECTS[selectedIdx].category}
-                </span>
-                {PROJECTS[selectedIdx].status && (
-                  <span className="text-[length:var(--text-label)] font-mono px-3 py-1 bg-muted text-muted-foreground border border-border uppercase tracking-[var(--label-tracking)]">
-                    {PROJECTS[selectedIdx].status}
-                  </span>
-                )}
-              </div>
-              <div className="absolute bottom-4 left-4 right-4 flex justify-between items-end">
-                <span className="text-[length:var(--text-label)] font-mono text-[#F4A63A] bg-[color-mix(in_srgb,var(--background)_90%,transparent)] px-3 py-1 border border-border backdrop-blur-md uppercase tracking-[var(--label-tracking)]">
-                  {PROJECTS[selectedIdx].dateOrScope}
-                </span>
-              </div>
+        {/* Visual: Main Showcase Card */}
+        <div className="rounded-2xl border border-border bg-card p-6 shadow-sm flex flex-col justify-between">
+          <div className="relative h-64 md:h-80 w-full overflow-hidden rounded-xl border border-border mb-6">
+            <Media
+              src={PROJECTS[selectedIdx].imageSrc}
+              alt={PROJECTS[selectedIdx].imageAlt}
+              className="w-full h-full object-cover"
+            />
+            <div className="absolute top-4 left-4">
+              <span className="text-xs font-sans font-semibold px-3 py-1 rounded-full bg-[#7A1F2E] text-white">
+                {PROJECTS[selectedIdx].category}
+              </span>
             </div>
-
-            <div>
-              <h3 className="text-[length:var(--text-h2)] font-light text-foreground mb-3">
-                {PROJECTS[selectedIdx].title}
-              </h3>
-              <p className="text-[length:var(--text-body)] text-muted-foreground leading-[1.45] mb-6">
-                {PROJECTS[selectedIdx].description}
-              </p>
-
-              {/* Explicit Framework Lens Line */}
-              <div className="p-4 bg-background border border-[#F4A63A]/40 flex items-center justify-between">
-                <div>
-                  <span className="text-[length:var(--text-label)] font-mono text-[#F4A63A] uppercase tracking-[var(--label-tracking)] block mb-0.5">
-                    Strategic Lens Applied
-                  </span>
-                  <span className="text-[length:var(--text-body)] font-sans font-medium text-foreground">
-                    Framework lens: {PROJECTS[selectedIdx].frameworkLens}
-                  </span>
-                </div>
-                <span className="w-2.5 h-2.5 bg-[#F4A63A]" />
-              </div>
+            <div className="absolute bottom-4 right-4">
+              <span className="text-xs font-sans px-3 py-1 rounded-full bg-card/90 border border-border text-foreground font-medium backdrop-blur-md">
+                {PROJECTS[selectedIdx].dateOrScope}
+              </span>
             </div>
           </div>
 
-          {/* Navigable Project Cards List */}
-          <div className="lg:col-span-5 flex flex-col gap-2.5 max-h-[580px] overflow-y-auto pr-1">
+          <div>
+            <h3 className="text-[length:var(--text-h2)] font-heading font-medium text-foreground mb-2">
+              {PROJECTS[selectedIdx].title}
+            </h3>
+            <p className="text-[length:var(--text-body)] text-muted-foreground leading-relaxed mb-4">
+              {PROJECTS[selectedIdx].description}
+            </p>
+
+            <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-border">
+              <span className="font-sans text-xs font-semibold text-[#7A1F2E]">
+                Where I used it: {PROJECTS[selectedIdx].frameworkLens}
+              </span>
+              <button
+                onClick={() => setShowMore(!showMore)}
+                className="btn-secondary text-xs px-4 py-1.5"
+              >
+                {showMore ? "Less" : "More"}
+              </button>
+            </div>
+          </div>
+        </div>
+
+        {/* Extra Detail behind More button */}
+        {showMore && (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 animate-fadeIn">
             {PROJECTS.map((proj, idx) => {
-              const isActive = selectedIdx === idx;
+              const isSelected = selectedIdx === idx;
               return (
                 <div
                   key={proj.id}
                   onClick={() => setSelectedIdx(idx)}
-                  className={`cursor-pointer p-4 border transition-all duration-300 ${
-                    isActive
-                      ? "bg-[color-mix(in_srgb,var(--background)_95%,transparent)] border-[#F4A63A] shadow-md shadow-[#F4A63A]/10 scale-[1.01]"
-                      : "bg-[color-mix(in_srgb,var(--background)_85%,transparent)] border-border hover:border-border/80"
+                  className={`cursor-pointer p-5 rounded-xl border transition-all duration-300 flex flex-col justify-between ${
+                    isSelected
+                      ? "bg-card border-[#7A1F2E] shadow-md"
+                      : "bg-card/60 border-border hover:border-border/80"
                   }`}
                 >
-                  <div className="flex items-center justify-between mb-1">
-                    <span className="text-[length:var(--text-label)] font-mono text-[#F4A63A] uppercase tracking-[var(--label-tracking)]">
-                      0{idx + 1} · {proj.category}
+                  <div>
+                    <span className="font-sans text-[11px] font-semibold text-[#7A1F2E] block mb-1">
+                      {proj.category}
                     </span>
-                    <span className="text-[length:var(--text-label)] font-mono text-muted-foreground px-2 py-0.5 bg-muted border border-border">
-                      {proj.dateOrScope}
-                    </span>
+                    <h4 className="font-heading text-base font-medium text-foreground mb-2">
+                      {proj.title}
+                    </h4>
+                    <p className="font-sans text-xs text-muted-foreground line-clamp-3 mb-4">
+                      {proj.description}
+                    </p>
                   </div>
-                  <h4 className="text-[length:var(--text-body)] font-medium font-sans text-foreground mb-1">
-                    {proj.title}
-                  </h4>
-                  <div className="text-[length:var(--text-small)] font-mono text-muted-foreground line-clamp-1">
-                    Framework lens: {proj.frameworkLens}
+
+                  <div className="pt-3 border-t border-border flex justify-between items-center text-xs">
+                    <span className="font-sans text-muted-foreground text-[11px]">
+                      Where I used it: <strong className="text-foreground">{proj.frameworkLens}</strong>
+                    </span>
                   </div>
                 </div>
               );
             })}
           </div>
-        </div>
+        )}
       </div>
     </section>
   );

@@ -2,7 +2,7 @@ import { useSyncExternalStore } from "react";
 
 export type DriftStats = { count: number; frameMs: number; firstFrame: number; fps: number };
 
-export const driftCount = () => (matchMedia("(min-width: 880px)").matches ? 64000 : 26000);
+export const driftCount = () => (matchMedia("(min-width: 880px)").matches ? 300 : 100);
 
 let stats: DriftStats = { count: 0, frameMs: 0, firstFrame: 0, fps: 0 };
 const listeners = new Set<() => void>();
